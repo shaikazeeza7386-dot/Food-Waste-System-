@@ -3,37 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FoodRescue - Save Food, Feed Communities</title>
+    <title>FoodRescue - Connect NGOs with Surplus Food</title>
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            font-family: 'Poppins', sans-serif;
         }
 
         body {
-            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-            min-height: 100vh;
-        }
-
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar {
-            width: 10px;
-        }
-
-        ::-webkit-scrollbar-track {
-            background: #f1f1f1;
-            border-radius: 10px;
-        }
-
-        ::-webkit-scrollbar-thumb {
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            border-radius: 10px;
-        }
-
-        ::-webkit-scrollbar-thumb:hover {
-            background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+            min-height: 100vh;
         }
 
         /* Login Page */
@@ -42,49 +23,16 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             padding: 20px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .login-container::before {
-            content: '';
-            position: absolute;
-            width: 200%;
-            height: 200%;
-            background: repeating-linear-gradient(
-                45deg,
-                rgba(255,255,255,0.1) 0px,
-                rgba(255,255,255,0.1) 20px,
-                transparent 20px,
-                transparent 40px
-            );
-            animation: moveBg 20s linear infinite;
-        }
-
-        @keyframes moveBg {
-            0% { transform: translate(-50%, -50%) rotate(0deg); }
-            100% { transform: translate(-50%, -50%) rotate(360deg); }
         }
 
         .login-card {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
+            background: white;
             border-radius: 30px;
             padding: 50px;
             width: 100%;
             max-width: 450px;
             box-shadow: 0 30px 60px rgba(0,0,0,0.3);
-            position: relative;
-            z-index: 1;
-            border: 1px solid rgba(255,255,255,0.2);
-            transform: translateY(0);
-            transition: transform 0.3s;
-        }
-
-        .login-card:hover {
-            transform: translateY(-10px);
         }
 
         .login-header {
@@ -93,108 +41,50 @@
         }
 
         .login-header h1 {
-            font-size: 3em;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            margin-bottom: 10px;
-            font-weight: 700;
+            font-size: 2.5em;
+            color: #333;
         }
 
         .login-header p {
             color: #666;
-            font-size: 1.1em;
         }
 
         .login-form .form-group {
-            margin-bottom: 25px;
+            margin-bottom: 20px;
         }
 
         .login-form label {
             display: block;
             margin-bottom: 8px;
             color: #555;
-            font-weight: 500;
-            font-size: 0.95em;
         }
 
         .login-form input {
             width: 100%;
-            padding: 14px 18px;
+            padding: 12px 16px;
             border: 2px solid #e0e0e0;
-            border-radius: 15px;
-            font-size: 1em;
-            transition: all 0.3s;
-            background: white;
-        }
-
-        .login-form input:focus {
-            outline: none;
-            border-color: #667eea;
-            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.2);
-            transform: scale(1.02);
+            border-radius: 10px;
         }
 
         .login-btn {
             width: 100%;
-            padding: 16px;
+            padding: 14px;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
             border: none;
-            border-radius: 15px;
-            font-size: 1.2em;
-            font-weight: 600;
+            border-radius: 10px;
+            font-size: 1.1em;
             cursor: pointer;
-            margin-top: 20px;
-            transition: all 0.3s;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .login-btn::before {
-            content: '';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 0;
-            height: 0;
-            border-radius: 50%;
-            background: rgba(255,255,255,0.3);
-            transform: translate(-50%, -50%);
-            transition: width 0.6s, height 0.6s;
-        }
-
-        .login-btn:hover::before {
-            width: 300px;
-            height: 300px;
         }
 
         .login-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
-        }
-
-        .signup-link {
-            text-align: center;
-            margin-top: 25px;
-            color: #666;
-        }
-
-        .signup-link a {
-            color: #667eea;
-            text-decoration: none;
-            font-weight: 600;
-            transition: color 0.3s;
-        }
-
-        .signup-link a:hover {
-            color: #764ba2;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
         }
 
         /* Main App */
         .app-container {
             display: none;
-            min-height: 100vh;
         }
 
         .app-container.active {
@@ -203,104 +93,64 @@
 
         /* Top Navigation */
         .top-nav {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
+            background: white;
             padding: 15px 40px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
             position: fixed;
             top: 0;
             left: 0;
             right: 0;
             z-index: 1000;
-            border-bottom: 1px solid rgba(255,255,255,0.2);
         }
 
         .nav-logo {
-            font-size: 2em;
-            font-weight: 800;
+            font-size: 1.8em;
+            font-weight: bold;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            letter-spacing: -0.5px;
             cursor: pointer;
         }
 
         .nav-menu {
             display: flex;
-            gap: 15px;
+            gap: 20px;
             align-items: center;
         }
 
         .nav-item {
             cursor: pointer;
-            color: #555;
-            font-weight: 500;
-            padding: 10px 20px;
-            border-radius: 30px;
+            padding: 8px 16px;
+            border-radius: 20px;
             transition: all 0.3s;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .nav-item::before {
-            content: '';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 0;
-            height: 0;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            transform: translate(-50%, -50%);
-            transition: width 0.6s, height 0.6s;
-            z-index: -1;
-            opacity: 0;
         }
 
         .nav-item:hover {
-            color: white;
-        }
-
-        .nav-item:hover::before {
-            width: 300px;
-            height: 300px;
-            opacity: 1;
+            background: #f0f0f0;
         }
 
         .nav-item.active {
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
-            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
         }
 
         .user-profile {
             display: flex;
             align-items: center;
-            gap: 15px;
-            margin-left: 20px;
-            padding: 5px 5px 5px 20px;
-            background: linear-gradient(135deg, #f5f7fa 0%, #e9ecef 100%);
-            border-radius: 50px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
-            position: relative;
+            gap: 10px;
+            padding: 5px 5px 5px 15px;
+            background: #f5f5f5;
+            border-radius: 30px;
             cursor: pointer;
-        }
-
-        .user-profile:hover {
-            background: linear-gradient(135deg, #e9ecef 0%, #f5f7fa 100%);
-        }
-
-        .user-name {
-            color: #555;
-            font-weight: 500;
+            position: relative;
         }
 
         .user-avatar {
-            width: 45px;
-            height: 45px;
+            width: 40px;
+            height: 40px;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             border-radius: 50%;
             display: flex;
@@ -308,34 +158,18 @@
             justify-content: center;
             color: white;
             font-weight: bold;
-            font-size: 1.2em;
-            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
         }
 
-        /* Sign Out Dropdown */
         .user-dropdown {
             position: absolute;
-            top: 60px;
+            top: 50px;
             right: 0;
             background: white;
-            border-radius: 20px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
             width: 200px;
             display: none;
-            overflow: hidden;
             z-index: 1001;
-            animation: slideDown 0.3s ease;
-        }
-
-        @keyframes slideDown {
-            from {
-                opacity: 0;
-                transform: translateY(-10px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
         }
 
         .user-dropdown.show {
@@ -343,167 +177,34 @@
         }
 
         .dropdown-item {
-            padding: 15px 20px;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            color: #555;
+            padding: 12px 20px;
             cursor: pointer;
-            transition: all 0.3s;
-            font-weight: 500;
+            transition: background 0.3s;
         }
 
         .dropdown-item:hover {
-            background: linear-gradient(135deg, #f5f7fa 0%, #e9ecef 100%);
-            color: #667eea;
+            background: #f5f5f5;
         }
 
         .dropdown-item.signout {
-            border-top: 1px solid #f0f0f0;
             color: #dc3545;
+            border-top: 1px solid #eee;
         }
 
-        .dropdown-item.signout:hover {
-            background: #dc3545;
-            color: white;
-        }
-
-        /* Sign Out Modal */
-        .modal-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: rgba(0, 0, 0, 0.5);
-            backdrop-filter: blur(5px);
-            display: none;
-            justify-content: center;
-            align-items: center;
-            z-index: 2000;
-            animation: fadeIn 0.3s ease;
-        }
-
-        .modal-overlay.show {
-            display: flex;
-        }
-
-        .signout-modal {
-            background: white;
-            border-radius: 40px;
-            padding: 50px;
-            max-width: 450px;
-            width: 90%;
-            text-align: center;
-            box-shadow: 0 40px 80px rgba(0,0,0,0.3);
-            animation: scaleIn 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .signout-modal::before {
-            content: '👋';
-            position: absolute;
-            top: -30px;
-            right: -30px;
-            font-size: 150px;
-            opacity: 0.1;
-            transform: rotate(15deg);
-        }
-
-        @keyframes scaleIn {
-            from {
-                opacity: 0;
-                transform: scale(0.9);
-            }
-            to {
-                opacity: 1;
-                transform: scale(1);
-            }
-        }
-
-        .modal-icon {
-            font-size: 80px;
-            margin-bottom: 20px;
-            animation: wave 2s infinite;
-        }
-
-        @keyframes wave {
-            0%, 100% { transform: rotate(0deg); }
-            25% { transform: rotate(15deg); }
-            75% { transform: rotate(-15deg); }
-        }
-
-        .signout-modal h2 {
-            font-size: 2.5em;
-            margin-bottom: 15px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .signout-modal p {
-            color: #666;
-            font-size: 1.1em;
-            margin-bottom: 30px;
-            line-height: 1.6;
-        }
-
-        .modal-actions {
-            display: flex;
-            gap: 15px;
-            justify-content: center;
-        }
-
-        .modal-btn {
-            padding: 15px 40px;
-            border: none;
-            border-radius: 30px;
-            font-size: 1.1em;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s;
-            min-width: 140px;
-        }
-
-        .modal-btn.cancel {
-            background: #f0f0f0;
-            color: #666;
-        }
-
-        .modal-btn.cancel:hover {
-            background: #e0e0e0;
-            transform: translateY(-3px);
-        }
-
-        .modal-btn.signout {
-            background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
-            color: white;
-            box-shadow: 0 10px 20px rgba(220, 53, 69, 0.3);
-        }
-
-        .modal-btn.signout:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 15px 30px rgba(220, 53, 69, 0.4);
-        }
-
-        /* Rest of your existing CSS remains the same */
-        /* ... (keep all your existing CSS from before) ... */
-
-        /* Main Content Area */
+        /* Content Area */
         .content-area {
-            margin-top: 90px;
-            padding: 40px;
+            margin-top: 80px;
+            padding: 30px;
         }
 
         /* Page Styles */
         .page {
             display: none;
-            animation: fadeIn 0.5s ease;
         }
 
         .page.active {
             display: block;
+            animation: fadeIn 0.5s;
         }
 
         @keyframes fadeIn {
@@ -514,893 +215,674 @@
         /* Hero Section */
         .hero-section {
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            border-radius: 40px;
-            padding: 80px 60px;
+            border-radius: 20px;
+            padding: 60px;
             color: white;
-            margin-bottom: 50px;
             text-align: center;
-            position: relative;
-            overflow: hidden;
-            box-shadow: 0 30px 60px rgba(102, 126, 234, 0.3);
-        }
-
-        .hero-section::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            right: -50%;
-            width: 200%;
-            height: 200%;
-            background: repeating-linear-gradient(
-                45deg,
-                rgba(255,255,255,0.1) 0px,
-                rgba(255,255,255,0.1) 30px,
-                transparent 30px,
-                transparent 60px
-            );
-            animation: rotate 30s linear infinite;
-        }
-
-        @keyframes rotate {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
-        }
-
-        .hero-section h1 {
-            font-size: 4em;
-            margin-bottom: 20px;
-            position: relative;
-            z-index: 1;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
-        }
-
-        .hero-section p {
-            font-size: 1.3em;
-            opacity: 0.95;
-            max-width: 700px;
-            margin: 0 auto;
-            position: relative;
-            z-index: 1;
+            margin-bottom: 30px;
         }
 
         .hero-stats {
             display: flex;
             justify-content: center;
-            gap: 80px;
-            margin-top: 50px;
-            position: relative;
-            z-index: 1;
-        }
-
-        .hero-stat {
-            text-align: center;
-            animation: float 3s ease-in-out infinite;
-        }
-
-        .hero-stat:nth-child(2) {
-            animation-delay: 0.5s;
-        }
-
-        .hero-stat:nth-child(3) {
-            animation-delay: 1s;
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-10px); }
+            gap: 50px;
+            margin-top: 30px;
         }
 
         .hero-stat .number {
-            font-size: 3.5em;
-            font-weight: 800;
-            line-height: 1;
-        }
-
-        .hero-stat .label {
-            font-size: 1.2em;
-            opacity: 0.9;
-            margin-top: 10px;
-        }
-
-        /* Features Grid */
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-            margin-top: 50px;
-        }
-
-        .feature-card {
-            background: white;
-            padding: 40px 30px;
-            border-radius: 30px;
-            text-align: center;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
-            transition: all 0.3s;
-            position: relative;
-            overflow: hidden;
-            border: 1px solid rgba(255,255,255,0.1);
-        }
-
-        .feature-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 5px;
-            background: linear-gradient(90deg, #667eea, #764ba2, #667eea);
-            background-size: 200% 100%;
-            animation: gradientMove 3s linear infinite;
-        }
-
-        @keyframes gradientMove {
-            0% { background-position: 0% 0%; }
-            100% { background-position: 200% 0%; }
-        }
-
-        .feature-card:hover {
-            transform: translateY(-15px) scale(1.02);
-            box-shadow: 0 30px 60px rgba(102, 126, 234, 0.2);
-        }
-
-        .feature-icon {
-            font-size: 4em;
-            margin-bottom: 25px;
-            animation: pulse 2s ease-in-out infinite;
-        }
-
-        @keyframes pulse {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.1); }
-        }
-
-        .feature-card h3 {
-            color: #333;
-            margin-bottom: 15px;
-            font-size: 1.5em;
-        }
-
-        .feature-card p {
-            color: #666;
-            line-height: 1.8;
-        }
-
-        /* Meal Recorder */
-        .meal-recorder-card {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            border-radius: 40px;
-            padding: 40px;
-            color: white;
-            margin: 50px 0;
-            box-shadow: 0 30px 60px rgba(102, 126, 234, 0.3);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .meal-recorder-card::after {
-            content: '📝';
-            position: absolute;
-            bottom: -30px;
-            right: -30px;
-            font-size: 200px;
-            opacity: 0.1;
-            transform: rotate(-15deg);
-        }
-
-        .meal-recorder-card h2 {
             font-size: 2.5em;
-            margin-bottom: 30px;
+            font-weight: bold;
+        }
+
+        /* SMALLER EMERGENCY BUZZER - UPDATED */
+        .buzzer-section {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ff4757 100%);
+            border-radius: 12px;
+            padding: 15px 20px;
+            color: white;
+            margin: 20px 0;
+            cursor: pointer;
+            transition: all 0.3s;
             display: flex;
             align-items: center;
-            gap: 15px;
-            position: relative;
-            z-index: 1;
+            justify-content: space-between;
+            border: 2px solid #fff3cd;
+            box-shadow: 0 4px 10px rgba(255, 71, 87, 0.3);
         }
 
-        .recorder-form {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 20px;
-            position: relative;
-            z-index: 1;
+        .buzzer-section:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px rgba(255, 71, 87, 0.4);
+            border-color: white;
         }
 
-        .form-group {
+        .buzzer-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .buzzer-icon {
+            font-size: 2em;
+            animation: ring 2s infinite;
+        }
+
+        @keyframes ring {
+            0%, 100% { transform: rotate(0); }
+            25% { transform: rotate(10deg); }
+            75% { transform: rotate(-10deg); }
+        }
+
+        .buzzer-text {
             display: flex;
             flex-direction: column;
-            gap: 10px;
         }
 
-        .form-group label {
-            font-size: 1em;
+        .buzzer-title {
+            font-size: 1.1em;
+            font-weight: 600;
+        }
+
+        .buzzer-description {
+            font-size: 0.8em;
             opacity: 0.9;
-            font-weight: 500;
         }
 
-        .form-group input,
-        .form-group select {
-            padding: 15px 20px;
+        .buzzer-btn-small {
+            background: white;
+            color: #ff4757;
             border: none;
+            padding: 8px 16px;
             border-radius: 20px;
-            font-size: 1em;
-            background: rgba(255,255,255,0.9);
+            font-size: 0.9em;
+            font-weight: 600;
+            cursor: pointer;
             transition: all 0.3s;
+            white-space: nowrap;
+            border: 1px solid white;
         }
 
-        .form-group input:focus,
-        .form-group select:focus {
-            outline: none;
-            transform: scale(1.02);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        .buzzer-btn-small:hover {
+            background: #ff4757;
+            color: white;
+            border-color: white;
+            transform: scale(1.05);
+        }
+
+        /* Voice Recorder */
+        .voice-recorder-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            padding: 30px;
+            color: white;
+            margin: 30px 0;
+        }
+
+        .recorder-controls {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            margin: 20px 0;
+            flex-wrap: wrap;
         }
 
         .record-btn {
             background: white;
             color: #667eea;
             border: none;
-            padding: 15px 30px;
+            padding: 12px 30px;
             border-radius: 30px;
-            font-size: 1.1em;
-            font-weight: 600;
             cursor: pointer;
+            font-weight: bold;
             transition: all 0.3s;
-            height: fit-content;
-            align-self: flex-end;
-            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
         }
 
         .record-btn:hover {
-            transform: translateY(-5px) scale(1.05);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
         }
 
-        /* Food Items Grid */
-        .food-items-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
-            gap: 15px;
-            margin-top: 30px;
-            position: relative;
-            z-index: 1;
+        .record-btn.recording {
+            background: #ff4444;
+            color: white;
+            animation: pulse 1s infinite;
         }
 
-        .food-item {
-            background: rgba(255,255,255,0.15);
-            backdrop-filter: blur(5px);
-            padding: 15px;
-            border-radius: 20px;
-            text-align: center;
-            cursor: pointer;
-            transition: all 0.3s;
-            border: 2px solid transparent;
-            font-size: 1.1em;
-            font-weight: 500;
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
         }
 
-        .food-item:hover {
-            background: rgba(255,255,255,0.25);
-            transform: translateY(-5px);
+        .recording-list {
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            padding: 20px;
+            max-height: 200px;
+            overflow-y: auto;
         }
 
-        .food-item.selected {
-            background: white;
-            color: #667eea;
-            border-color: white;
-            box-shadow: 0 10px 30px rgba(255,255,255,0.3);
-        }
-
-        /* Recorded Meals Section */
-        .recorded-meals-section {
-            background: white;
-            border-radius: 40px;
-            padding: 40px;
-            margin: 40px 0;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
-            border: 1px solid rgba(255,255,255,0.1);
-        }
-
-        .recorded-meals-header {
+        .recording-item {
+            padding: 10px;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
             display: flex;
             justify-content: space-between;
-            align-items: center;
-            margin-bottom: 30px;
         }
 
-        .recorded-meals-header h3 {
-            color: #333;
-            font-size: 2em;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+        .recording-item:last-child {
+            border-bottom: none;
         }
 
-        .recorded-meals-count {
+        /* Food Listing Form */
+        .food-listing-form {
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            padding: 30px;
             color: white;
-            padding: 10px 25px;
-            border-radius: 50px;
-            font-size: 1.1em;
-            font-weight: 600;
-            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+            margin: 30px 0;
         }
 
-        .recorded-meals-grid {
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .form-grid input,
+        .form-grid select,
+        .form-grid textarea {
+            padding: 12px;
+            border-radius: 10px;
+            border: none;
+            width: 100%;
+        }
+
+        .form-grid textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .submit-btn {
+            padding: 12px;
+            background: white;
+            color: #667eea;
+            border: none;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        /* Food Cards with Images */
+        .food-section {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin: 30px 0;
+        }
+
+        .food-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
             gap: 20px;
-            max-height: 600px;
-            overflow-y: auto;
-            padding: 10px;
+            margin-top: 20px;
         }
 
-        .recorded-meal-card {
-            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
-            border-radius: 25px;
-            padding: 20px;
-            border-left: 6px solid #667eea;
-            transition: all 0.3s;
-            position: relative;
+        .food-card {
+            background: white;
+            border-radius: 15px;
             overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
         }
 
-        .recorded-meal-card::before {
-            content: '';
+        .food-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .food-image {
+            height: 180px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .food-badge {
             position: absolute;
-            top: 0;
-            right: 0;
-            width: 100px;
-            height: 100px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            opacity: 0.1;
-            border-radius: 0 0 0 100px;
-        }
-
-        .recorded-meal-card:hover {
-            transform: translateX(10px) scale(1.02);
-            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.2);
-        }
-
-        .recorded-meal-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 15px;
-        }
-
-        .recorded-meal-title {
-            font-size: 1.2em;
-            font-weight: 700;
-            color: #333;
-        }
-
-        .recorded-meal-status {
-            font-size: 0.8em;
-            padding: 6px 15px;
-            border-radius: 50px;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .status-available {
-            background: #e8f5e9;
+            top: 10px;
+            right: 10px;
+            background: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
             color: #28a745;
-            border: 1px solid #28a745;
         }
 
-        .status-claimed {
-            background: #fff3e0;
-            color: #ff9800;
-            border: 1px solid #ff9800;
+        .food-info {
+            padding: 20px;
         }
 
-        .status-picked {
-            background: #e3f2fd;
-            color: #2196f3;
-            border: 1px solid #2196f3;
+        .food-title {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
         }
 
-        .recorded-meal-details {
+        .food-detail {
             display: flex;
-            gap: 20px;
-            margin: 15px 0;
+            gap: 10px;
+            margin: 8px 0;
             color: #666;
-            font-size: 1em;
         }
 
-        .recorded-meal-details span {
-            display: flex;
-            align-items: center;
-            gap: 5px;
-        }
-
-        .recorded-meal-meta {
-            display: flex;
-            justify-content: space-between;
-            color: #999;
-            font-size: 0.9em;
-            margin-top: 15px;
-            padding-top: 15px;
-            border-top: 2px dashed #e0e0e0;
-        }
-
-        .recorded-meal-actions {
+        .food-actions {
             display: flex;
             gap: 10px;
             margin-top: 15px;
         }
 
-        .edit-record-btn,
-        .delete-record-btn {
+        .assign-btn {
             flex: 1;
             padding: 12px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
             border: none;
-            border-radius: 15px;
-            font-size: 0.9em;
-            font-weight: 600;
+            border-radius: 10px;
             cursor: pointer;
             transition: all 0.3s;
         }
 
-        .edit-record-btn {
-            background: #ffc107;
-            color: #333;
+        .assign-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102,126,234,0.3);
         }
 
-        .edit-record-btn:hover {
-            background: #ffb300;
-            transform: translateY(-3px);
-            box-shadow: 0 10px 20px rgba(255, 193, 7, 0.3);
-        }
-
-        .delete-record-btn {
-            background: #dc3545;
-            color: white;
-        }
-
-        .delete-record-btn:hover {
-            background: #c82333;
-            transform: translateY(-3px);
-            box-shadow: 0 10px 20px rgba(220, 53, 69, 0.3);
-        }
-
-        /* Dashboard Stats */
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 25px;
-            margin-bottom: 40px;
-        }
-
-        .stat-card {
-            background: white;
-            padding: 30px;
-            border-radius: 30px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
-            transition: all 0.3s;
-            position: relative;
-            overflow: hidden;
-            border: 1px solid rgba(255,255,255,0.1);
-        }
-
-        .stat-card::after {
-            content: '';
-            position: absolute;
-            bottom: -20px;
-            right: -20px;
-            width: 80px;
-            height: 80px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            border-radius: 50%;
-            opacity: 0.1;
-        }
-
-        .stat-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 30px 60px rgba(102, 126, 234, 0.2);
-        }
-
-        .stat-card h3 {
-            color: #666;
-            font-size: 1.1em;
-            margin-bottom: 15px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        .stat-card .number {
-            font-size: 3em;
-            font-weight: 800;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        /* Meals Grid */
-        .meals-grid {
+        /* Organization Cards with Images */
+        .organizations-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
-            gap: 25px;
-            margin: 30px 0;
-        }
-
-        .meal-card {
-            background: white;
-            border-radius: 30px;
-            padding: 25px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
-            transition: all 0.3s;
-            position: relative;
-            overflow: hidden;
-            border: 1px solid rgba(255,255,255,0.1);
-        }
-
-        .meal-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 4px;
-            background: linear-gradient(90deg, #667eea, #764ba2, #667eea);
-            background-size: 200% 100%;
-            animation: gradientMove 3s linear infinite;
-        }
-
-        .meal-card:hover {
-            transform: translateY(-15px);
-            box-shadow: 0 30px 60px rgba(102, 126, 234, 0.2);
-        }
-
-        .meal-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 15px;
-        }
-
-        .meal-title {
-            font-size: 1.3em;
-            font-weight: 700;
-            color: #333;
-        }
-
-        .meal-badge {
-            padding: 6px 15px;
-            border-radius: 50px;
-            font-size: 0.8em;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .badge-available {
-            background: #e8f5e9;
-            color: #28a745;
-            border: 1px solid #28a745;
-        }
-
-        .badge-claimed {
-            background: #fff3e0;
-            color: #ff9800;
-            border: 1px solid #ff9800;
-        }
-
-        .badge-picked {
-            background: #e3f2fd;
-            color: #2196f3;
-            border: 1px solid #2196f3;
-        }
-
-        .badge-completed {
-            background: #f5f5f5;
-            color: #9e9e9e;
-            border: 1px solid #9e9e9e;
-        }
-
-        .meal-org {
-            color: #667eea;
-            font-size: 1.1em;
-            font-weight: 500;
-            margin-bottom: 10px;
-        }
-
-        .meal-details {
-            display: flex;
             gap: 20px;
-            margin: 15px 0;
-            color: #666;
-            font-size: 1em;
-        }
-
-        .meal-meta {
-            display: flex;
-            justify-content: space-between;
             margin: 20px 0;
-            color: #999;
-            font-size: 0.95em;
         }
 
-        .claim-btn {
-            width: 100%;
-            padding: 15px;
-            border: none;
-            border-radius: 20px;
-            font-size: 1.1em;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s;
-        }
-
-        .claim-btn.available {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-        }
-
-        .claim-btn.claimed {
-            background: #ff9800;
-            color: white;
-        }
-
-        .claim-btn.picked {
-            background: #2196f3;
-            color: white;
-        }
-
-        .claim-btn.completed {
-            background: #4caf50;
-            color: white;
-        }
-
-        .claim-btn:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
-        }
-
-        /* Organizations and Restaurants Grid */
-        .organizations-grid,
-        .restaurants-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
-            gap: 30px;
-            margin: 30px 0;
-        }
-
-        .org-card,
-        .restaurant-card {
+        .org-card {
             background: white;
-            border-radius: 30px;
+            border-radius: 15px;
             overflow: hidden;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
-            transition: all 0.3s;
-            position: relative;
-            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
         }
 
-        .org-card:hover,
-        .restaurant-card:hover {
-            transform: translateY(-15px) scale(1.02);
-            box-shadow: 0 40px 80px rgba(102, 126, 234, 0.2);
+        .org-card:hover {
+            transform: translateY(-5px);
         }
 
-        .org-image,
-        .restaurant-image {
-            height: 200px;
+        .org-image {
+            height: 150px;
             background-size: cover;
             background-position: center;
             position: relative;
-            transition: all 0.5s;
         }
 
-        .org-card:hover .org-image,
-        .restaurant-card:hover .restaurant-image {
-            transform: scale(1.1);
-        }
-
-        .org-badge,
-        .restaurant-badge {
+        .org-badge {
             position: absolute;
-            top: 20px;
-            right: 20px;
+            top: 10px;
+            right: 10px;
             background: white;
-            padding: 8px 20px;
-            border-radius: 50px;
-            font-size: 1em;
-            font-weight: 600;
-            color: #667eea;
-            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
-            z-index: 2;
-        }
-
-        .org-info,
-        .restaurant-info {
-            padding: 25px;
-            position: relative;
-            background: white;
-        }
-
-        .org-name,
-        .restaurant-name {
-            font-size: 1.4em;
-            font-weight: 700;
-            color: #333;
-            margin-bottom: 8px;
-        }
-
-        .org-category,
-        .restaurant-cuisine {
-            color: #667eea;
-            font-size: 1em;
-            font-weight: 500;
-            margin-bottom: 15px;
-        }
-
-        .org-stats,
-        .restaurant-details {
-            display: flex;
-            gap: 20px;
-            font-size: 1em;
-            color: #666;
-            margin-bottom: 15px;
-        }
-
-        .org-rating {
-            color: #ffc107;
-            font-size: 1.1em;
-            font-weight: 600;
-            margin-bottom: 10px;
-        }
-
-        .org-joined {
-            color: #999;
-            font-size: 0.9em;
-        }
-
-        /* Menu Preview */
-        .menu-preview {
-            margin: 20px 0;
-            padding: 15px;
-            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 5px 15px;
             border-radius: 20px;
-        }
-
-        .menu-item {
-            display: flex;
-            justify-content: space-between;
-            padding: 8px 0;
-            font-size: 0.95em;
-            color: #666;
-        }
-
-        .menu-item span:last-child {
-            font-weight: 600;
+            font-weight: bold;
             color: #667eea;
         }
 
-        .view-menu-btn {
-            width: 100%;
+        .org-info {
+            padding: 20px;
+        }
+
+        .org-name {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .org-type {
+            color: #667eea;
+            margin: 5px 0;
+        }
+
+        .org-needs {
+            background: #f8f9fa;
             padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+
+        .pickup-btn {
+            width: 100%;
+            padding: 12px;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
             border: none;
-            border-radius: 20px;
-            font-size: 1.1em;
-            font-weight: 600;
+            border-radius: 10px;
             cursor: pointer;
             transition: all 0.3s;
         }
 
-        .view-menu-btn:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.3);
+        .pickup-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102,126,234,0.3);
         }
 
-        /* Filters Bar */
-        .filters-bar {
+        /* Restaurant Cards with Images */
+        .restaurant-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .restaurant-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .restaurant-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .restaurant-image {
+            height: 150px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .restaurant-info {
+            padding: 20px;
+        }
+
+        .restaurant-name {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .restaurant-meta {
             display: flex;
             gap: 15px;
+            margin: 10px 0;
+            color: #666;
+        }
+
+        /* Map Section */
+        .map-section {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
             margin: 30px 0;
+        }
+
+        .map-container {
+            height: 400px;
+            background: #f0f0f0;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        #homepage-map {
+            height: 100%;
+            width: 100%;
+        }
+
+        /* Filters */
+        .filters-bar {
+            display: flex;
+            gap: 10px;
+            margin: 20px 0;
             flex-wrap: wrap;
         }
 
         .filter-btn {
-            padding: 12px 30px;
+            padding: 8px 20px;
             border: none;
-            border-radius: 50px;
+            border-radius: 25px;
             background: white;
-            color: #666;
             cursor: pointer;
-            font-weight: 600;
-            font-size: 1em;
-            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
             transition: all 0.3s;
-            border: 1px solid transparent;
         }
 
         .filter-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 15px 30px rgba(102, 126, 234, 0.2);
-            border-color: #667eea;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 10px rgba(0,0,0,0.1);
         }
 
         .filter-btn.active {
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
-            box-shadow: 0 15px 30px rgba(102, 126, 234, 0.3);
         }
 
-        /* Recent Activity */
-        .activity-section {
+        /* Profile Page */
+        .profile-page {
             background: white;
-            border-radius: 40px;
+            border-radius: 20px;
             padding: 40px;
-            margin-top: 50px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+            max-width: 1000px;
+            margin: 0 auto;
         }
 
-        .activity-section h3 {
-            font-size: 2em;
-            margin-bottom: 30px;
+        .profile-header {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .profile-avatar-large {
+            width: 120px;
+            height: 120px;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .activity-item {
+            border-radius: 50%;
             display: flex;
             align-items: center;
-            gap: 20px;
-            padding: 15px 0;
-            border-bottom: 1px solid #f0f0f0;
-            transition: all 0.3s;
+            justify-content: center;
+            color: white;
+            font-size: 3em;
+            font-weight: bold;
         }
 
-        .activity-item:hover {
-            transform: translateX(10px);
-            background: #f8f9fa;
-            padding-left: 20px;
-            border-radius: 15px;
-        }
-
-        .activity-dot {
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            animation: pulse 2s infinite;
-        }
-
-        .activity-text {
-            flex: 1;
+        .profile-info h2 {
+            font-size: 2em;
             color: #333;
-            font-size: 1.1em;
+            margin-bottom: 10px;
         }
 
-        .activity-time {
-            color: #999;
-            font-size: 0.95em;
-            font-weight: 500;
+        .profile-info p {
+            color: #666;
+            margin: 5px 0;
         }
 
-        /* Page Title */
-        .page-title {
+        .profile-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
             margin-bottom: 40px;
         }
 
-        .page-title h1 {
-            color: #333;
-            font-size: 3em;
-            font-weight: 700;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+        .stat-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
         }
 
-        .page-title p {
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .stat-label {
             color: #666;
-            font-size: 1.2em;
             margin-top: 10px;
+        }
+
+        .profile-form {
+            max-width: 600px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1em;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .save-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .save-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102,126,234,0.3);
+        }
+
+        /* Settings Page */
+        .settings-page {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .settings-section {
+            margin-bottom: 40px;
+        }
+
+        .settings-section h3 {
+            color: #333;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .setting-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .setting-info h4 {
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .setting-info p {
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .toggle-switch {
+            width: 50px;
+            height: 25px;
+            background: #e0e0e0;
+            border-radius: 25px;
+            position: relative;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .toggle-switch.active {
+            background: #667eea;
+        }
+
+        .toggle-slider {
+            width: 21px;
+            height: 21px;
+            background: white;
+            border-radius: 50%;
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            transition: left 0.3s;
+        }
+
+        .toggle-switch.active .toggle-slider {
+            left: 27px;
+        }
+
+        .select-input {
+            padding: 8px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            background: white;
+            cursor: pointer;
+        }
+
+        .danger-zone {
+            background: #fff5f5;
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 30px;
+        }
+
+        .danger-zone h4 {
+            color: #dc3545;
+            margin-bottom: 15px;
+        }
+
+        .delete-btn {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .delete-btn:hover {
+            background: #c82333;
+            transform: translateY(-2px);
         }
 
         /* Responsive */
@@ -1408,56 +890,26 @@
             .nav-menu {
                 display: none;
             }
-            
-            .hero-section {
-                padding: 40px 20px;
-            }
-            
-            .hero-section h1 {
-                font-size: 2.5em;
-            }
-            
             .hero-stats {
                 flex-direction: column;
-                gap: 30px;
+                gap: 20px;
             }
-            
-            .recorder-form {
-                grid-template-columns: 1fr;
+            .profile-header {
+                flex-direction: column;
+                text-align: center;
             }
-            
-            .content-area {
-                padding: 20px;
+            .buzzer-section {
+                flex-direction: column;
+                text-align: center;
+                gap: 10px;
             }
-            
-            .page-title h1 {
-                font-size: 2em;
+            .buzzer-left {
+                flex-direction: column;
             }
-        }
-
-        /* Loading Animation */
-        .loading {
-            display: inline-block;
-            width: 50px;
-            height: 50px;
-            border: 5px solid #f3f3f3;
-            border-top: 5px solid #667eea;
-            border-radius: 50%;
-            animation: spin 1s linear infinite;
-        }
-
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-
-        /* Floating Animation */
-        .floating {
-            animation: float 3s ease-in-out infinite;
         }
     </style>
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 </head>
 <body>
     <!-- Login Page -->
@@ -1465,64 +917,40 @@
         <div class="login-card">
             <div class="login-header">
                 <h1>Welcome Back! 👋</h1>
-                <p>Sign in to manage food donations</p>
+                <p>Sign in to connect with NGOs</p>
             </div>
             <div class="login-form">
                 <div class="form-group">
                     <label>Email</label>
-                    <input type="email" id="email" value="you@example.com" placeholder="Enter your email">
+                    <input type="email" id="email" value="ngo@example.com">
                 </div>
                 <div class="form-group">
                     <label>Password</label>
-                    <input type="password" id="password" value="********" placeholder="Enter your password">
+                    <input type="password" id="password" value="********">
                 </div>
                 <button class="login-btn" onclick="login()">Sign In →</button>
-                <div class="signup-link">
-                    Don't have an account? <a href="#">Sign up</a>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Sign Out Modal -->
-    <div class="modal-overlay" id="signoutModal">
-        <div class="signout-modal">
-            <div class="modal-icon">👋</div>
-            <h2>Ready to Leave?</h2>
-            <p>Are you sure you want to sign out? You'll need to sign in again to access your account.</p>
-            <div class="modal-actions">
-                <button class="modal-btn cancel" onclick="hideSignOutModal()">Cancel</button>
-                <button class="modal-btn signout" onclick="signOut()">Sign Out</button>
+                <p style="text-align: center; margin-top: 20px;">Don't have an account? <a href="#" style="color: #667eea;">Sign up</a></p>
             </div>
         </div>
     </div>
 
     <!-- Main App -->
     <div class="app-container" id="appContainer">
-        <!-- Top Navigation -->
+        <!-- Navigation -->
         <nav class="top-nav">
             <div class="nav-logo" onclick="showPage('home')">FoodRescue 🍽️</div>
             <div class="nav-menu">
                 <div class="nav-item active" onclick="showPage('home')">Home</div>
-                <div class="nav-item" onclick="showPage('dashboard')">Dashboard</div>
-                <div class="nav-item" onclick="showPage('organizations')">Organizations</div>
+                <div class="nav-item" onclick="showPage('organizations')">NGOs & Orphanages</div>
                 <div class="nav-item" onclick="showPage('restaurants')">Restaurants</div>
-                <div class="nav-item" onclick="showPage('bakeries')">Bakeries</div>
-                <div class="nav-item" onclick="showPage('farms')">Farms</div>
-                <div class="user-profile" onclick="toggleUserDropdown()">
-                    <span class="user-name">John Doe</span>
-                    <div class="user-avatar">JD</div>
-                    <!-- User Dropdown -->
+                <div class="user-profile" onclick="toggleDropdown()">
+                    <span id="headerName">Hope NGO</span>
+                    <div class="user-avatar" id="headerAvatar">HN</div>
                     <div class="user-dropdown" id="userDropdown">
-                        <div class="dropdown-item" onclick="viewProfile()">
-                            <span>👤</span> View Profile
-                        </div>
-                        <div class="dropdown-item" onclick="settings()">
-                            <span>⚙️</span> Settings
-                        </div>
-                        <div class="dropdown-item signout" onclick="showSignOutModal(event)">
-                            <span>🚪</span> Sign Out
-                        </div>
+                        <div class="dropdown-item" onclick="viewProfile()">👤 View Profile</div>
+                        <div class="dropdown-item" onclick="viewAccount()">⚙️ Account Settings</div>
+                        <div class="dropdown-item" onclick="viewHelp()">❓ Help Center</div>
+                        <div class="dropdown-item signout" onclick="signOut()">🚪 Sign Out</div>
                     </div>
                 </div>
             </div>
@@ -1530,1065 +958,984 @@
 
         <!-- Content Area -->
         <div class="content-area">
-            <!-- Home Page -->
+            <!-- HOME PAGE -->
             <div id="homePage" class="page active">
                 <div class="hero-section">
-                    <h1>Save Food, Feed Communities</h1>
-                    <p>Connect surplus food with nearby organizations. One buzzer away from making a difference.</p>
+                    <h1>Rescue Food, Feed Hope</h1>
+                    <p>Connect surplus food with NGOs, orphanages, and shelters</p>
                     <div class="hero-stats">
-                        <div class="hero-stat">
-                            <div class="number">3,850</div>
-                            <div class="label">Meals Saved</div>
-                        </div>
-                        <div class="hero-stat">
-                            <div class="number">38</div>
-                            <div class="label">Partners</div>
-                        </div>
-                        <div class="hero-stat">
-                            <div class="number">2.4t</div>
-                            <div class="label">CO₂ Saved</div>
-                        </div>
+                        <div class="hero-stat"><span class="number">15,850</span><br>Meals Rescued</div>
+                        <div class="hero-stat"><span class="number">48</span><br>Partner NGOs</div>
+                        <div class="hero-stat"><span class="number">12</span><br>Orphanages</div>
                     </div>
                 </div>
 
-                <div class="features-grid">
-                    <div class="feature-card">
-                        <div class="feature-icon">🍽️</div>
-                        <h3>Rescue Meals</h3>
-                        <p>Find and claim surplus food from local restaurants and stores before it goes to waste.</p>
+                <!-- SMALLER EMERGENCY BUZZER - UPDATED -->
+                <div class="buzzer-section" onclick="soundBuzzer()">
+                    <div class="buzzer-left">
+                        <div class="buzzer-icon">🔔</div>
+                        <div class="buzzer-text">
+                            <span class="buzzer-title">Emergency Food Alert</span>
+                            <span class="buzzer-description">Alert all NGOs instantly</span>
+                        </div>
                     </div>
-                    <div class="feature-card">
-                        <div class="feature-icon">📝</div>
-                        <h3>Meal Recorder</h3>
-                        <p>Quickly log available meals with our easy-to-use meal recorder.</p>
+                    <button class="buzzer-btn-small" onclick="event.stopPropagation(); soundBuzzer()">SOUND BUZZER</button>
+                </div>
+
+                <!-- VOICE RECORDER -->
+                <div class="voice-recorder-section">
+                    <h2>🎤 Voice Food Recorder</h2>
+                    <p>Simply speak to list food - No typing needed!</p>
+                    <div class="recorder-controls">
+                        <button class="record-btn" id="recordBtn" onclick="toggleRecording()">🎤 Start Recording</button>
+                        <span id="recorderStatus">Ready to record...</span>
                     </div>
-                    <div class="feature-card">
-                        <div class="feature-icon">🌍</div>
-                        <h3>Track Impact</h3>
-                        <p>See your environmental impact with real-time CO₂ savings tracking.</p>
+                    <div class="recording-list" id="voiceRecordings"></div>
+                </div>
+
+                <!-- FOOD LISTING FORM -->
+                <div class="food-listing-form">
+                    <h2>📝 List Food for NGOs</h2>
+                    <div class="form-grid">
+                        <input type="text" id="foodItem" placeholder="Food item (e.g., Cooked Rice)">
+                        <input type="text" id="foodQuantity" placeholder="Quantity (e.g., 50 plates)">
+                        <input type="text" id="foodRestaurant" placeholder="Restaurant/Organization name">
+                        <select id="foodOrgType">
+                            <option value="All NGOs">All NGOs</option>
+                            <option value="Orphanages">Orphanages</option>
+                            <option value="Shelters">Shelters</option>
+                            <option value="Food Banks">Food Banks</option>
+                        </select>
+                        <textarea id="foodDescription" placeholder="Additional details (e.g., vegetarian, halal, etc.)"></textarea>
+                        <button class="submit-btn" onclick="recordFood()">List Food →</button>
                     </div>
                 </div>
 
-                <!-- Meal Recorder on Home Page -->
-                <div class="meal-recorder-card">
-                    <h2>📝 Quick Meal Recorder</h2>
-                    <div class="recorder-form">
-                        <div class="form-group">
-                            <label>Food Item</label>
-                            <input type="text" id="homeFoodItem" placeholder="e.g., 25 plates biryani">
-                        </div>
-                        <div class="form-group">
-                            <label>Quantity</label>
-                            <input type="text" id="homeQuantity" placeholder="e.g., 25 plates">
-                        </div>
-                        <div class="form-group">
-                            <label>From Organization</label>
-                            <select id="homeOrganization">
-                                <option value="Green Valley Restaurant">Green Valley Restaurant</option>
-                                <option value="Baker's Delight">Baker's Delight</option>
-                                <option value="Hotel Sunrise">Hotel Sunrise</option>
-                                <option value="Farm Fresh Co.">Farm Fresh Co.</option>
-                                <option value="Community Kitchen">Community Kitchen</option>
-                                <option value="Spice Junction">Spice Junction</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label>Status</label>
-                            <select id="homeStatus">
-                                <option value="available">Available</option>
-                                <option value="claimed">Claimed</option>
-                                <option value="picked">Picked Up</option>
-                            </select>
-                        </div>
-                        <button class="record-btn" onclick="recordMeal('home')">Record Meal →</button>
-                    </div>
-                    <div class="food-items-grid">
-                        <div class="food-item" onclick="selectFood(this, 'Biryani')">🍛 Biryani</div>
-                        <div class="food-item" onclick="selectFood(this, 'Pizza')">🍕 Pizza</div>
-                        <div class="food-item" onclick="selectFood(this, 'Burger')">🍔 Burger</div>
-                        <div class="food-item" onclick="selectFood(this, 'Salad')">🥗 Salad</div>
-                        <div class="food-item" onclick="selectFood(this, 'Pasta')">🍝 Pasta</div>
-                        <div class="food-item" onclick="selectFood(this, 'Rice')">🍚 Rice</div>
-                        <div class="food-item" onclick="selectFood(this, 'Bread')">🍞 Bread</div>
-                        <div class="food-item" onclick="selectFood(this, 'Fruits')">🍎 Fruits</div>
-                        <div class="food-item" onclick="selectFood(this, 'Curry')">🍛 Curry</div>
-                        <div class="food-item" onclick="selectFood(this, 'Dessert')">🍰 Dessert</div>
-                    </div>
+                <!-- FOOD AVAILABLE FOR NGOS -->
+                <div class="food-section">
+                    <h2>🍲 Food Available for NGOs</h2>
+                    <div class="food-grid" id="foodList"></div>
                 </div>
 
-                <!-- Recorded Meals Section -->
-                <div class="recorded-meals-section">
-                    <div class="recorded-meals-header">
-                        <h3>📋 Recently Recorded Meals</h3>
-                        <span class="recorded-meals-count" id="recordedMealsCount">0 meals</span>
-                    </div>
-                    <div class="recorded-meals-grid" id="recordedMealsList">
-                        <!-- Recorded meals will appear here -->
-                    </div>
-                </div>
-
-                <!-- Recent Activity -->
-                <div class="activity-section">
-                    <h3>Recent Activity</h3>
-                    <div id="recentActivityList">
-                        <div class="activity-item">
-                            <div class="activity-dot"></div>
-                            <span class="activity-text">Baker's Delight posted 40 croissants</span>
-                            <span class="activity-time">2 min ago</span>
-                        </div>
-                        <div class="activity-item">
-                            <div class="activity-dot" style="background: #28a745;"></div>
-                            <span class="activity-text">You claimed Vegetable Biryani from Spice Junction</span>
-                            <span class="activity-time">10 min ago</span>
-                        </div>
-                        <div class="activity-item">
-                            <div class="activity-dot" style="background: #ffc107;"></div>
-                            <span class="activity-text">Buzzer sent to Hotel Sunrise for 50 plates</span>
-                            <span class="activity-time">25 min ago</span>
-                        </div>
-                        <div class="activity-item">
-                            <div class="activity-dot" style="background: #2196f3;"></div>
-                            <span class="activity-text">Farm Fresh Co. posted fresh organic vegetables</span>
-                            <span class="activity-time">1 hour ago</span>
-                        </div>
+                <!-- MAP -->
+                <div class="map-section">
+                    <h2>🗺️ NGOs & Restaurants Near You</h2>
+                    <div class="map-container">
+                        <div id="homepage-map"></div>
                     </div>
                 </div>
             </div>
 
-            <!-- Dashboard Page -->
-            <div id="dashboardPage" class="page">
-                <div class="page-title">
-                    <h1>Dashboard</h1>
-                    <p>Good morning! 8 meals waiting to be rescued nearby</p>
-                </div>
-
-                <!-- Stats -->
-                <div class="stats-grid">
-                    <div class="stat-card">
-                        <h3>CO₂ Saved</h3>
-                        <div class="number">2.4 tons</div>
-                    </div>
-                    <div class="stat-card">
-                        <h3>Meals Rescued</h3>
-                        <div class="number">3,850</div>
-                    </div>
-                    <div class="stat-card">
-                        <h3>People Fed</h3>
-                        <div class="number">1,200+</div>
-                    </div>
-                    <div class="stat-card">
-                        <h3>Partners</h3>
-                        <div class="number">38</div>
-                    </div>
-                </div>
-
-                <!-- Stats Row -->
-                <div class="stats-grid" style="grid-template-columns: repeat(4, 1fr);">
-                    <div class="stat-card">
-                        <h3>Total Meals</h3>
-                        <div class="number">12</div>
-                    </div>
-                    <div class="stat-card">
-                        <h3>Available Now</h3>
-                        <div class="number">8</div>
-                    </div>
-                    <div class="stat-card">
-                        <h3>Claimed</h3>
-                        <div class="number">2</div>
-                    </div>
-                    <div class="stat-card">
-                        <h3>Rescued</h3>
-                        <div class="number">2</div>
-                    </div>
-                </div>
-
-                <!-- Meal Recorder on Dashboard -->
-                <div class="meal-recorder-card">
-                    <h2>📝 Meal Recorder</h2>
-                    <div class="recorder-form">
-                        <div class="form-group">
-                            <label>Quick Log</label>
-                            <input type="text" id="dashboardFoodItem" placeholder="e.g., 25 plates biryani...">
-                        </div>
-                        <div class="form-group">
-                            <label>Quantity</label>
-                            <input type="text" id="dashboardQuantity" placeholder="e.g., 25 plates">
-                        </div>
-                        <div class="form-group">
-                            <label>Organization</label>
-                            <select id="dashboardOrganization">
-                                <option value="Green Valley Restaurant">Green Valley Restaurant</option>
-                                <option value="Baker's Delight">Baker's Delight</option>
-                                <option value="Hotel Sunrise">Hotel Sunrise</option>
-                                <option value="Spice Junction">Spice Junction</option>
-                                <option value="Italiano Kitchen">Italiano Kitchen</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label>Status</label>
-                            <select id="dashboardStatus">
-                                <option value="available">Available</option>
-                                <option value="claimed">Claimed</option>
-                                <option value="picked">Picked Up</option>
-                            </select>
-                        </div>
-                        <button class="record-btn" onclick="recordMeal('dashboard')">Record →</button>
-                    </div>
-                </div>
-
-                <!-- Recorded Meals on Dashboard -->
-                <div class="recorded-meals-section">
-                    <div class="recorded-meals-header">
-                        <h3>📋 Your Recorded Meals</h3>
-                        <span class="recorded-meals-count" id="dashboardRecordedCount">0 meals</span>
-                    </div>
-                    <div class="recorded-meals-grid" id="dashboardRecordedList">
-                        <!-- Recorded meals will appear here -->
-                    </div>
-                </div>
-
-                <!-- Available Meals -->
-                <h3 style="margin: 40px 0 20px; font-size: 2em; color: #333;">Available Meals Nearby</h3>
-                <div class="meals-grid" id="availableMeals">
-                    <!-- Meals will be added here dynamically -->
-                </div>
-            </div>
-
-            <!-- Organizations Page -->
+            <!-- ORGANIZATIONS PAGE (NGOs, Orphanages) -->
             <div id="organizationsPage" class="page">
-                <div class="page-title">
-                    <h1>Organizations</h1>
-                    <p>Connect with partners in your community</p>
-                </div>
-
-                <!-- Organization Filters -->
+                <h1>NGOs & Welfare Organizations</h1>
+                <p>Connect with organizations that need food donations</p>
                 <div class="filters-bar">
-                    <button class="filter-btn active" onclick="filterOrganizations('all')">All</button>
-                    <button class="filter-btn" onclick="filterOrganizations('restaurant')">Restaurants</button>
-                    <button class="filter-btn" onclick="filterOrganizations('bakery')">Bakeries</button>
-                    <button class="filter-btn" onclick="filterOrganizations('hotel')">Hotels</button>
-                    <button class="filter-btn" onclick="filterOrganizations('farm')">Farms</button>
-                    <button class="filter-btn" onclick="filterOrganizations('ngo')">NGOs</button>
+                    <button class="filter-btn active" onclick="filterOrgs('all')">All</button>
+                    <button class="filter-btn" onclick="filterOrgs('ngo')">NGOs</button>
+                    <button class="filter-btn" onclick="filterOrgs('orphanage')">Orphanages</button>
+                    <button class="filter-btn" onclick="filterOrgs('shelter')">Shelters</button>
+                    <button class="filter-btn" onclick="filterOrgs('foodbank')">Food Banks</button>
                 </div>
-
-                <!-- Organizations Grid with Images -->
-                <div class="organizations-grid" id="organizationsGrid">
-                    <!-- Organizations will be added here dynamically -->
-                </div>
+                <div class="organizations-grid" id="organizationsGrid"></div>
             </div>
 
-            <!-- Restaurants Page -->
+            <!-- RESTAURANTS PAGE -->
             <div id="restaurantsPage" class="page">
-                <div class="page-title">
-                    <h1>Restaurants</h1>
-                    <p>Discover restaurants sharing surplus food</p>
-                </div>
+                <h1>Restaurants Sharing Food</h1>
+                <p>Restaurants with surplus food available for NGOs</p>
+                <div class="restaurant-grid" id="restaurantsGrid"></div>
+            </div>
 
-                <div class="filters-bar">
-                    <button class="filter-btn active" onclick="filterRestaurants('all')">All Cuisines</button>
-                    <button class="filter-btn" onclick="filterRestaurants('indian')">Indian</button>
-                    <button class="filter-btn" onclick="filterRestaurants('italian')">Italian</button>
-                    <button class="filter-btn" onclick="filterRestaurants('chinese')">Chinese</button>
-                    <button class="filter-btn" onclick="filterRestaurants('mexican')">Mexican</button>
-                    <button class="filter-btn" onclick="filterRestaurants('thai')">Thai</button>
-                </div>
+            <!-- PROFILE PAGE -->
+            <div id="profilePage" class="page">
+                <div class="profile-page">
+                    <div class="profile-header">
+                        <div class="profile-avatar-large" id="profileAvatar">HN</div>
+                        <div class="profile-info">
+                            <h2 id="profileName">Hope Foundation NGO</h2>
+                            <p>📧 hopefoundation@example.com</p>
+                            <p>📞 +1 (555) 123-4567</p>
+                            <p>📍 123 Charity Street, New York, NY 10001</p>
+                            <p>🎂 Member since January 2025</p>
+                            <p>⭐ Verified Organization</p>
+                        </div>
+                    </div>
 
-                <div class="restaurants-grid" id="restaurantsGrid">
-                    <!-- Restaurants will be added here dynamically -->
+                    <div class="profile-stats">
+                        <div class="stat-card">
+                            <div class="stat-number">156</div>
+                            <div class="stat-label">Meals Received</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">12</div>
+                            <div class="stat-label">Partner Restaurants</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">245</div>
+                            <div class="stat-label">People Helped</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">4.8</div>
+                            <div class="stat-label">Rating</div>
+                        </div>
+                    </div>
+
+                    <h3 style="margin-bottom: 20px;">Edit Organization Profile</h3>
+                    <div class="profile-form">
+                        <div class="form-group">
+                            <label>Organization Name</label>
+                            <input type="text" id="profileOrgName" value="Hope Foundation NGO">
+                        </div>
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" id="profileEmail" value="hopefoundation@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label>Phone Number</label>
+                            <input type="tel" id="profilePhone" value="+1 (555) 123-4567">
+                        </div>
+                        <div class="form-group">
+                            <label>Address</label>
+                            <input type="text" id="profileAddress" value="123 Charity Street, New York, NY 10001">
+                        </div>
+                        <div class="form-group">
+                            <label>Organization Type</label>
+                            <select id="profileType">
+                                <option value="NGO" selected>NGO</option>
+                                <option value="Orphanage">Orphanage</option>
+                                <option value="Shelter">Shelter</option>
+                                <option value="Food Bank">Food Bank</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>About / Mission</label>
+                            <textarea id="profileBio" rows="4">We are dedicated to fighting hunger and providing nutritious meals to underprivileged communities. We partner with local restaurants to rescue surplus food and distribute it to those in need.</textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Website (optional)</label>
+                            <input type="url" id="profileWebsite" value="https://hopefoundation.org">
+                        </div>
+                        <button class="save-btn" onclick="saveProfile()">Save Profile Changes</button>
+                    </div>
                 </div>
             </div>
 
-            <!-- Bakeries Page -->
-            <div id="bakeriesPage" class="page">
-                <div class="page-title">
-                    <h1>Bakeries</h1>
-                    <p>Fresh bread, pastries, and baked goods</p>
-                </div>
-                <div class="organizations-grid" id="bakeriesGrid">
-                    <!-- Bakeries will be added here dynamically -->
-                </div>
-            </div>
+            <!-- ACCOUNT SETTINGS PAGE -->
+            <div id="accountPage" class="page">
+                <div class="settings-page">
+                    <h2>Account Settings</h2>
+                    
+                    <div class="settings-section">
+                        <h3>Notification Preferences</h3>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>Email Notifications</h4>
+                                <p>Receive updates about new food listings</p>
+                            </div>
+                            <div class="toggle-switch active" onclick="toggleSetting(this)">
+                                <div class="toggle-slider"></div>
+                            </div>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>Push Notifications</h4>
+                                <p>Get instant alerts on your device</p>
+                            </div>
+                            <div class="toggle-switch active" onclick="toggleSetting(this)">
+                                <div class="toggle-slider"></div>
+                            </div>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>SMS Alerts</h4>
+                                <p>Receive text messages for urgent food</p>
+                            </div>
+                            <div class="toggle-switch" onclick="toggleSetting(this)">
+                                <div class="toggle-slider"></div>
+                            </div>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>Buzzer Notifications</h4>
+                                <p>Get alerted when emergency buzzer sounds</p>
+                            </div>
+                            <div class="toggle-switch active" onclick="toggleSetting(this)">
+                                <div class="toggle-slider"></div>
+                            </div>
+                        </div>
+                    </div>
 
-            <!-- Farms Page -->
-            <div id="farmsPage" class="page">
-                <div class="page-title">
-                    <h1>Farms</h1>
-                    <p>Fresh fruits and vegetables from local farms</p>
-                </div>
-                <div class="organizations-grid" id="farmsGrid">
-                    <!-- Farms will be added here dynamically -->
+                    <div class="settings-section">
+                        <h3>Privacy Settings</h3>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>Public Profile</h4>
+                                <p>Allow others to see your organization</p>
+                            </div>
+                            <div class="toggle-switch active" onclick="toggleSetting(this)">
+                                <div class="toggle-slider"></div>
+                            </div>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>Show Contact Information</h4>
+                                <p>Display phone and email to partners</p>
+                            </div>
+                            <div class="toggle-switch active" onclick="toggleSetting(this)">
+                                <div class="toggle-slider"></div>
+                            </div>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>Share Location</h4>
+                                <p>Show your address on map</p>
+                            </div>
+                            <div class="toggle-switch active" onclick="toggleSetting(this)">
+                                <div class="toggle-slider"></div>
+                            </div>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>Activity Status</h4>
+                                <p>Show when you're online</p>
+                            </div>
+                            <div class="toggle-switch" onclick="toggleSetting(this)">
+                                <div class="toggle-slider"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <h3>Delivery Preferences</h3>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>Preferred Pickup Time</h4>
+                                <p>When can you collect food?</p>
+                            </div>
+                            <select class="select-input">
+                                <option>Anytime</option>
+                                <option>Morning (8AM - 12PM)</option>
+                                <option>Afternoon (12PM - 4PM)</option>
+                                <option>Evening (4PM - 8PM)</option>
+                            </select>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>Maximum Distance</h4>
+                                <p>How far will you travel for food?</p>
+                            </div>
+                            <select class="select-input">
+                                <option>5 km</option>
+                                <option selected>10 km</option>
+                                <option>15 km</option>
+                                <option>20+ km</option>
+                            </select>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>Transportation</h4>
+                                <p>How do you collect food?</p>
+                            </div>
+                            <select class="select-input">
+                                <option>Car/Van</option>
+                                <option>Bicycle</option>
+                                <option>Public Transport</option>
+                                <option>Walking</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <h3>Security</h3>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>Change Password</h4>
+                                <p>Update your password regularly</p>
+                            </div>
+                            <button class="save-btn" style="padding: 8px 20px; font-size: 0.9em;" onclick="changePassword()">Change</button>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>Two-Factor Authentication</h4>
+                                <p>Add extra security to your account</p>
+                            </div>
+                            <div class="toggle-switch" onclick="toggleSetting(this)">
+                                <div class="toggle-slider"></div>
+                            </div>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>Login Alerts</h4>
+                                <p>Get notified of new logins</p>
+                            </div>
+                            <div class="toggle-switch active" onclick="toggleSetting(this)">
+                                <div class="toggle-slider"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <h3>Language & Region</h3>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>Language</h4>
+                                <p>Choose your preferred language</p>
+                            </div>
+                            <select class="select-input">
+                                <option>English</option>
+                                <option>Spanish</option>
+                                <option>French</option>
+                                <option>Hindi</option>
+                            </select>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>Time Zone</h4>
+                                <p>Set your local time zone</p>
+                            </div>
+                            <select class="select-input">
+                                <option>Eastern Time (ET)</option>
+                                <option>Central Time (CT)</option>
+                                <option>Mountain Time (MT)</option>
+                                <option>Pacific Time (PT)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="danger-zone">
+                        <h4>⚠️ Danger Zone</h4>
+                        <p style="margin-bottom: 15px;">Once you delete your account, there is no going back. Please be certain.</p>
+                        <button class="delete-btn" onclick="deleteAccount()">Delete Account</button>
+                    </div>
+
+                    <button class="save-btn" style="width: 100%; margin-top: 30px;" onclick="saveSettings()">Save All Settings</button>
                 </div>
             </div>
         </div>
     </div>
 
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script>
-        // Data with image URLs
-        let recordedMeals = JSON.parse(localStorage.getItem('recordedMeals')) || [
-            {
-                id: 1,
-                foodItem: "Vegetable Biryani",
-                quantity: "25 plates",
-                organization: "Green Valley Restaurant",
-                status: "available",
-                timestamp: new Date(Date.now() - 10 * 60000).toISOString(),
-                foods: ["Biryani", "Rice"]
-            },
-            {
-                id: 2,
-                foodItem: "Fresh Salad Mix",
-                quantity: "15 kg",
-                organization: "Farm Fresh Co.",
-                status: "claimed",
-                timestamp: new Date(Date.now() - 25 * 60000).toISOString(),
-                foods: ["Salad", "Vegetables"]
-            },
-            {
-                id: 3,
-                foodItem: "Croissants",
-                quantity: "40 pieces",
-                organization: "Baker's Delight",
-                status: "available",
-                timestamp: new Date(Date.now() - 2 * 60000).toISOString(),
-                foods: ["Bread", "Pastries"]
-            },
-            {
-                id: 4,
-                foodItem: "Paneer Tikka Wraps",
-                quantity: "18 wraps",
-                organization: "Spice Junction",
-                status: "picked",
-                timestamp: new Date(Date.now() - 45 * 60000).toISOString(),
-                foods: ["Wraps", "Indian"]
-            },
-            {
-                id: 5,
-                foodItem: "Chicken Tacos",
-                quantity: "30 pieces",
-                organization: "Taco Fiesta",
-                status: "available",
-                timestamp: new Date(Date.now() - 15 * 60000).toISOString(),
-                foods: ["Mexican", "Tacos"]
-            }
+        // ========== DATA STORAGE (All meals saved here) ==========
+        let foodItems = JSON.parse(localStorage.getItem('foodItems')) || [];
+        let voiceRecordings = JSON.parse(localStorage.getItem('voiceRecordings')) || [];
+        
+        // User profile data
+        let userProfile = JSON.parse(localStorage.getItem('userProfile')) || {
+            name: "Hope Foundation NGO",
+            email: "hopefoundation@example.com",
+            phone: "+1 (555) 123-4567",
+            address: "123 Charity Street, New York, NY 10001",
+            type: "NGO",
+            bio: "We are dedicated to fighting hunger and providing nutritious meals to underprivileged communities.",
+            website: "https://hopefoundation.org",
+            avatar: "HN"
+        };
+
+        // Settings data
+        let userSettings = JSON.parse(localStorage.getItem('userSettings')) || {
+            emailNotifications: true,
+            pushNotifications: true,
+            smsAlerts: false,
+            buzzerAlerts: true,
+            publicProfile: true,
+            showContact: true,
+            shareLocation: true,
+            activityStatus: false,
+            twoFactorAuth: false,
+            loginAlerts: true,
+            language: "English",
+            timezone: "Eastern Time (ET)",
+            maxDistance: "10 km",
+            pickupTime: "Anytime",
+            transportation: "Car/Van"
+        };
+
+        // Food images array (reliable CDN images)
+        const foodImages = [
+            "https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=600", // Biryani
+            "https://images.pexels.com/photos/1279330/pexels-photo-1279330.jpeg?auto=compress&cs=tinysrgb&w=600", // Vegetables
+            "https://images.pexels.com/photos/461198/pexels-photo-461198.jpeg?auto=compress&cs=tinysrgb&w=600", // Bread
+            "https://images.pexels.com/photos/699953/pexels-photo-699953.jpeg?auto=compress&cs=tinysrgb&w=600", // Pasta
+            "https://images.pexels.com/photos/1437267/pexels-photo-1437267.jpeg?auto=compress&cs=tinysrgb&w=600", // Fruit
+            "https://images.pexels.com/photos/1640772/pexels-photo-1640772.jpeg?auto=compress&cs=tinysrgb&w=600", // Curry
+            "https://images.pexels.com/photos/699953/pexels-photo-699953.jpeg?auto=compress&cs=tinysrgb&w=600", // Food
+            "https://images.pexels.com/photos/958545/pexels-photo-958545.jpeg?auto=compress&cs=tinysrgb&w=600" // Meal
         ];
 
+        // Organization images
+        const orgImages = [
+            "https://images.pexels.com/photos/6646918/pexels-photo-6646918.jpeg?auto=compress&cs=tinysrgb&w=600", // NGO
+            "https://images.pexels.com/photos/6646885/pexels-photo-6646885.jpeg?auto=compress&cs=tinysrgb&w=600", // Charity
+            "https://images.pexels.com/photos/6646945/pexels-photo-6646945.jpeg?auto=compress&cs=tinysrgb&w=600", // Children
+            "https://images.pexels.com/photos/6646919/pexels-photo-6646919.jpeg?auto=compress&cs=tinysrgb&w=600", // Shelter
+            "https://images.pexels.com/photos/6646950/pexels-photo-6646950.jpeg?auto=compress&cs=tinysrgb&w=600" // Food bank
+        ];
+
+        // Restaurant images
+        const restaurantImages = [
+            "https://images.pexels.com/photos/262978/pexels-photo-262978.jpeg?auto=compress&cs=tinysrgb&w=600", // Restaurant
+            "https://images.pexels.com/photos/827528/pexels-photo-827528.jpeg?auto=compress&cs=tinysrgb&w=600", // Bakery
+            "https://images.pexels.com/photos/258100/pexels-photo-258100.jpeg?auto=compress&cs=tinysrgb&w=600", // Hotel
+            "https://images.pexels.com/photos/941861/pexels-photo-941861.jpeg?auto=compress&cs=tinysrgb&w=600", // Cafe
+            "https://images.pexels.com/photos/1267320/pexels-photo-1267320.jpeg?auto=compress&cs=tinysrgb&w=600" // Dining
+        ];
+
+        // Sample food items with images if empty
+        if (foodItems.length === 0) {
+            foodItems = [
+                { 
+                    id: 1, 
+                    name: "Chicken Biryani", 
+                    quantity: "50 plates", 
+                    restaurant: "Spice Junction",
+                    orgType: "All NGOs",
+                    description: "Freshly cooked, authentic Indian biryani with raita",
+                    status: "available",
+                    timestamp: Date.now() - 600000,
+                    image: foodImages[0]
+                },
+                { 
+                    id: 2, 
+                    name: "Fresh Vegetable Mix", 
+                    quantity: "25 kg", 
+                    restaurant: "Farm Fresh Market",
+                    orgType: "Orphanages",
+                    description: "Mixed organic vegetables - carrots, peas, potatoes",
+                    status: "available",
+                    timestamp: Date.now() - 1500000,
+                    image: foodImages[1]
+                },
+                { 
+                    id: 3, 
+                    name: "Assorted Breads", 
+                    quantity: "40 pieces", 
+                    restaurant: "Baker's Delight",
+                    orgType: "Shelters",
+                    description: "Fresh croissants, baguettes and whole wheat bread",
+                    status: "available",
+                    timestamp: Date.now() - 120000,
+                    image: foodImages[2]
+                }
+            ];
+            localStorage.setItem('foodItems', JSON.stringify(foodItems));
+        }
+
+        if (voiceRecordings.length === 0) {
+            voiceRecordings = [
+                { text: "50 plates of biryani available from Spice Junction", time: "10 min ago" },
+                { text: "25 kg fresh vegetables available for orphanages", time: "25 min ago" },
+                { text: "40 pieces bread available for shelters", time: "1 hour ago" }
+            ];
+            localStorage.setItem('voiceRecordings', JSON.stringify(voiceRecordings));
+        }
+
+        // ========== ORGANIZATIONS DATA with images ==========
         const organizations = [
-            {
-                id: 1,
-                name: "Green Valley Restaurant",
-                category: "Restaurant",
-                cuisine: "Indian",
-                distance: "1.2 km",
-                meals: 126,
-                rating: 4.8,
-                joined: "Jan 2025",
-                image: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600&h=400&fit=crop",
-                avatar: "GV"
+            { 
+                id: 1, 
+                name: "Hope Foundation", 
+                type: "NGO", 
+                category: "ngo", 
+                distance: "1.2 km", 
+                needs: "Cooked Food, Vegetables, Rice",
+                people: 350,
+                address: "123 Charity Street, Downtown",
+                phone: "+1 (555) 123-4567",
+                image: orgImages[0]
             },
-            {
-                id: 2,
-                name: "Baker's Delight",
-                category: "Bakery",
-                distance: "0.8 km",
-                meals: 210,
-                rating: 4.9,
-                joined: "Dec 2024",
-                image: "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=600&h=400&fit=crop",
-                avatar: "BD"
+            { 
+                id: 2, 
+                name: "Care & Share Trust", 
+                type: "NGO", 
+                category: "ngo", 
+                distance: "2.5 km", 
+                needs: "Rice, Dal, Fruits, Bread",
+                people: 200,
+                address: "456 Help Avenue, Westside",
+                phone: "+1 (555) 234-5678",
+                image: orgImages[1]
             },
-            {
-                id: 3,
-                name: "Hotel Sunrise",
-                category: "Hotel",
-                distance: "3.1 km",
-                meals: 175,
-                rating: 4.3,
-                joined: "Feb 2025",
-                image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=600&h=400&fit=crop",
-                avatar: "HS"
+            { 
+                id: 3, 
+                name: "Sunshine Children's Home", 
+                type: "Orphanage", 
+                category: "orphanage", 
+                distance: "1.8 km", 
+                needs: "Milk, Fruits, Cooked Food, Snacks",
+                children: 45,
+                address: "321 Kids Street, Eastside",
+                phone: "+1 (555) 345-6789",
+                image: orgImages[2]
             },
-            {
-                id: 4,
-                name: "Farm Fresh Co.",
-                category: "Farm",
-                distance: "1.8 km",
-                meals: 64,
-                rating: 4.7,
-                joined: "Apr 2025",
-                image: "https://images.unsplash.com/photo-1500595046743-fd1d1942c9a4?w=600&h=400&fit=crop",
-                avatar: "FF"
+            { 
+                id: 4, 
+                name: "City Shelter Home", 
+                type: "Shelter", 
+                category: "shelter", 
+                distance: "2.2 km", 
+                needs: "Bread, Milk, Fruits, Cooked Food",
+                people: 80,
+                address: "777 Safe Street, Southside",
+                phone: "+1 (555) 456-7890",
+                image: orgImages[3]
             },
-            {
-                id: 5,
-                name: "Community Kitchen",
-                category: "NGO",
-                distance: "0.5 km",
-                meals: 520,
-                rating: 5.0,
-                joined: "Oct 2024",
-                image: "https://images.unsplash.com/photo-1593113598338-cd288d649433?w=600&h=400&fit=crop",
-                avatar: "CK"
-            },
-            {
-                id: 6,
-                name: "Spice Junction",
-                category: "Restaurant",
-                cuisine: "Indian",
-                distance: "1.5 km",
-                meals: 95,
-                rating: 4.6,
-                joined: "May 2025",
-                image: "https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=600&h=400&fit=crop",
-                avatar: "SJ"
-            },
-            {
-                id: 7,
-                name: "Annapurna Dhaba",
-                category: "Restaurant",
-                cuisine: "Indian",
-                distance: "0.3 km",
-                meals: 340,
-                rating: 4.4,
-                joined: "Nov 2024",
-                image: "https://images.unsplash.com/photo-1606491956689-2ea866880c84?w=600&h=400&fit=crop",
-                avatar: "AD"
-            },
-            {
-                id: 8,
-                name: "Italiano Kitchen",
-                category: "Restaurant",
-                cuisine: "Italian",
-                distance: "4.0 km",
-                meals: 156,
-                rating: 4.7,
-                joined: "Feb 2025",
-                image: "https://images.unsplash.com/photo-1579684947550-22e945225d9a?w=600&h=400&fit=crop",
-                avatar: "IK"
-            },
-            {
-                id: 9,
-                name: "Pasta Paradise",
-                category: "Restaurant",
-                cuisine: "Italian",
-                distance: "2.8 km",
-                meals: 98,
-                rating: 4.5,
-                joined: "Mar 2025",
-                image: "https://images.unsplash.com/photo-1551183053-bf91a1d81141?w=600&h=400&fit=crop",
-                avatar: "PP"
-            },
-            {
-                id: 10,
-                name: "Golden Dragon",
-                category: "Restaurant",
-                cuisine: "Chinese",
-                distance: "3.2 km",
-                meals: 145,
-                rating: 4.6,
-                joined: "Jan 2025",
-                image: "https://images.unsplash.com/photo-1526318896980-cf78c088247c?w=600&h=400&fit=crop",
-                avatar: "GD"
-            },
-            {
-                id: 11,
-                name: "Taco Fiesta",
-                category: "Restaurant",
-                cuisine: "Mexican",
-                distance: "2.1 km",
-                meals: 78,
-                rating: 4.4,
-                joined: "Apr 2025",
-                image: "https://images.unsplash.com/photo-1599974579688-8dbdd335c77f?w=600&h=400&fit=crop",
-                avatar: "TF"
-            },
-            {
-                id: 12,
-                name: "Thai Orchid",
-                category: "Restaurant",
-                cuisine: "Thai",
-                distance: "3.5 km",
-                meals: 67,
-                rating: 4.5,
-                joined: "Mar 2025",
-                image: "https://images.unsplash.com/photo-1559314809-0d155014e29e?w=600&h=400&fit=crop",
-                avatar: "TO"
-            },
-            {
-                id: 13,
-                name: "Sweet Tooth Bakery",
-                category: "Bakery",
-                distance: "1.1 km",
-                meals: 89,
-                rating: 4.7,
-                joined: "Feb 2025",
-                image: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=600&h=400&fit=crop",
-                avatar: "ST"
-            },
-            {
-                id: 14,
-                name: "Organic Harvest Farm",
-                category: "Farm",
-                distance: "5.2 km",
+            { 
+                id: 5, 
+                name: "Community Food Bank", 
+                type: "Food Bank", 
+                category: "foodbank", 
+                distance: "4.0 km", 
+                needs: "Canned Food, Rice, Grains, Vegetables",
+                families: 120,
+                address: "111 Distribution Center",
+                phone: "+1 (555) 567-8901",
+                image: orgImages[4]
+            }
+        ];
+
+        // ========== RESTAURANTS DATA with images ==========
+        const restaurants = [
+            { 
+                id: 1, 
+                name: "Spice Junction", 
+                cuisine: "Indian", 
+                distance: "1.2 km", 
                 meals: 45,
-                rating: 4.8,
-                joined: "Jan 2025",
-                image: "https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=600&h=400&fit=crop",
-                avatar: "OH"
+                today: "Biryani, Butter Chicken, Naan",
+                address: "123 Food Street",
+                phone: "+1 (555) 111-2222",
+                image: restaurantImages[0]
+            },
+            { 
+                id: 2, 
+                name: "Baker's Delight", 
+                cuisine: "Bakery", 
+                distance: "0.8 km", 
+                meals: 30,
+                today: "Croissants, Baguettes, Cakes",
+                address: "456 Bread Lane",
+                phone: "+1 (555) 222-3333",
+                image: restaurantImages[1]
+            },
+            { 
+                id: 3, 
+                name: "Hotel Sunrise", 
+                cuisine: "Multi-Cuisine", 
+                distance: "2.1 km", 
+                meals: 60,
+                today: "Breakfast Buffet, Lunch Combo, Dinner Special",
+                address: "789 Grand Avenue",
+                phone: "+1 (555) 333-4444",
+                image: restaurantImages[2]
             }
         ];
 
-        const meals = [
-            {
-                id: 1,
-                title: "Croissants & Baguettes",
-                organization: "Baker's Delight",
-                type: "Bread & Pastries",
-                quantity: "40 pieces",
-                distance: "0.8 km",
-                time: "15 min ago",
-                status: "available"
-            },
-            {
-                id: 2,
-                title: "Seasonal Fruit Box",
-                organization: "Farm Fresh Co.",
-                type: "Fruits",
-                quantity: "20 kg",
-                distance: "1.8 km",
-                time: "2 hrs ago",
-                status: "available"
-            },
-            {
-                id: 3,
-                title: "Paneer Tikka Wraps",
-                organization: "Spice Junction",
-                type: "Cooked Meals",
-                quantity: "18 wraps",
-                distance: "1.5 km",
-                time: "10 min ago",
-                status: "available"
-            },
-            {
-                id: 4,
-                title: "Buffet Surplus Combo",
-                organization: "Hotel Sunrise",
-                type: "Cooked Meals",
-                quantity: "50 plates",
-                distance: "3.1 km",
-                time: "45 min ago",
-                status: "claimed"
-            },
-            {
-                id: 5,
-                title: "Pasta & Garlic Bread",
-                organization: "Italiano Kitchen",
-                type: "Cooked Meals",
-                quantity: "30 plates",
-                distance: "4.0 km",
-                time: "20 min ago",
-                status: "picked"
-            },
-            {
-                id: 6,
-                title: "Rice & Dal Combo",
-                organization: "Community Kitchen",
-                type: "Rice & Grains",
-                quantity: "60 plates",
-                distance: "0.5 km",
-                time: "5 min ago",
-                status: "available"
-            },
-            {
-                id: 7,
-                title: "Vegetable Spring Rolls",
-                organization: "Golden Dragon",
-                type: "Chinese",
-                quantity: "25 rolls",
-                distance: "3.2 km",
-                time: "30 min ago",
-                status: "available"
-            },
-            {
-                id: 8,
-                title: "Chicken Tacos",
-                organization: "Taco Fiesta",
-                type: "Mexican",
-                quantity: "15 plates",
-                distance: "2.1 km",
-                time: "1 hr ago",
-                status: "available"
-            },
-            {
-                id: 9,
-                title: "Green Curry with Rice",
-                organization: "Thai Orchid",
-                type: "Thai",
-                quantity: "20 plates",
-                distance: "3.5 km",
-                time: "25 min ago",
-                status: "available"
-            }
-        ];
+        let map;
+        let isRecording = false;
 
-        // Login function
+        // ========== LOGIN ==========
         function login() {
             document.getElementById('loginPage').style.display = 'none';
             document.getElementById('appContainer').classList.add('active');
-            loadContent();
-            displayRecordedMeals();
+            loadAllData();
+            initMap();
+            updateProfileDisplay();
         }
 
-        // Sign Out functions
-        function toggleUserDropdown() {
-            const dropdown = document.getElementById('userDropdown');
-            dropdown.classList.toggle('show');
+        // ========== LOAD ALL DATA ==========
+        function loadAllData() {
+            displayFoodItems();
+            displayVoiceRecordings();
+            loadOrganizations('all');
+            loadRestaurants();
         }
 
-        // Close dropdown when clicking outside
-        window.onclick = function(event) {
-            if (!event.target.matches('.user-profile') && !event.target.matches('.user-avatar') && !event.target.matches('.user-name')) {
-                const dropdown = document.getElementById('userDropdown');
-                if (dropdown.classList.contains('show')) {
-                    dropdown.classList.remove('show');
-                }
-            }
-        }
-
-        function showSignOutModal(event) {
-            event.stopPropagation();
-            document.getElementById('userDropdown').classList.remove('show');
-            document.getElementById('signoutModal').classList.add('show');
-        }
-
-        function hideSignOutModal() {
-            document.getElementById('signoutModal').classList.remove('show');
-        }
-
-        function signOut() {
-            // Hide modal
-            hideSignOutModal();
+        // ========== DISPLAY FOOD ITEMS with images ==========
+        function displayFoodItems() {
+            const container = document.getElementById('foodList');
+            if (!container) return;
             
-            // Hide main app and show login page
-            document.getElementById('appContainer').classList.remove('active');
-            document.getElementById('loginPage').style.display = 'flex';
-            
-            // Optional: Show a nice message
-            alert('👋 You have been signed out successfully!');
-        }
-
-        function viewProfile() {
-            alert('Profile page coming soon!');
-            document.getElementById('userDropdown').classList.remove('show');
-        }
-
-        function settings() {
-            alert('Settings page coming soon!');
-            document.getElementById('userDropdown').classList.remove('show');
-        }
-
-        // Show page
-        function showPage(pageName) {
-            // Update navigation
-            document.querySelectorAll('.nav-item').forEach(item => {
-                item.classList.remove('active');
-            });
-            
-            // Find the clicked nav item and add active class
-            const navItems = document.querySelectorAll('.nav-item');
-            for (let item of navItems) {
-                if (item.textContent.trim().toLowerCase() === pageName) {
-                    item.classList.add('active');
-                    break;
-                }
-            }
-
-            // Hide all pages
-            document.querySelectorAll('.page').forEach(page => {
-                page.classList.remove('active');
-            });
-
-            // Show selected page
-            document.getElementById(pageName + 'Page').classList.add('active');
-            
-            // Load page-specific content
-            if (pageName === 'organizations') {
-                loadOrganizations('all');
-            } else if (pageName === 'restaurants') {
-                loadRestaurants('all');
-            } else if (pageName === 'bakeries') {
-                loadBakeries();
-            } else if (pageName === 'farms') {
-                loadFarms();
-            } else if (pageName === 'dashboard') {
-                loadDashboardMeals();
-                displayDashboardRecordedMeals();
-            } else if (pageName === 'home') {
-                displayRecordedMeals();
-            }
-            
-            // Close dropdown if open
-            document.getElementById('userDropdown').classList.remove('show');
-        }
-
-        // Display recorded meals on Home page
-        function displayRecordedMeals() {
-            const container = document.getElementById('recordedMealsList');
-            const countElement = document.getElementById('recordedMealsCount');
-            
-            if (recordedMeals.length === 0) {
-                container.innerHTML = '<p style="text-align: center; color: #999; padding: 20px;">No meals recorded yet. Use the recorder above!</p>';
-                countElement.textContent = '0 meals';
+            if (foodItems.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: #999;">No food items listed yet</p>';
                 return;
             }
 
-            countElement.textContent = recordedMeals.length + ' meals';
-
-            // Sort by timestamp (newest first)
-            const sortedMeals = [...recordedMeals].sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
-
-            container.innerHTML = sortedMeals.map(meal => {
-                const timeAgo = getTimeAgo(new Date(meal.timestamp));
-                return `
-                    <div class="recorded-meal-card">
-                        <div class="recorded-meal-header">
-                            <span class="recorded-meal-title">${meal.foodItem}</span>
-                            <span class="recorded-meal-status status-${meal.status}">${meal.status}</span>
-                        </div>
-                        <div class="recorded-meal-details">
-                            <span>📦 ${meal.quantity}</span>
-                            <span>🏢 ${meal.organization}</span>
-                        </div>
-                        <div class="recorded-meal-meta">
-                            <span>⏰ ${timeAgo}</span>
-                        </div>
-                        <div class="recorded-meal-actions">
-                            <button class="edit-record-btn" onclick="editRecordedMeal(${meal.id})">Edit Status</button>
-                            <button class="delete-record-btn" onclick="deleteRecordedMeal(${meal.id})">Delete</button>
+            container.innerHTML = foodItems.map(item => `
+                <div class="food-card">
+                    <div class="food-image" style="background-image: url('${item.image}')">
+                        <span class="food-badge">${item.status}</span>
+                    </div>
+                    <div class="food-info">
+                        <div class="food-title">${item.name}</div>
+                        <div class="food-detail">📦 Quantity: ${item.quantity}</div>
+                        <div class="food-detail">🏢 From: ${item.restaurant}</div>
+                        <div class="food-detail">🎯 For: ${item.orgType}</div>
+                        <div class="food-detail">📝 ${item.description}</div>
+                        <div class="food-actions">
+                            <button class="assign-btn" onclick="assignToNGO(${item.id})">Assign to NGO</button>
                         </div>
                     </div>
-                `;
-            }).join('');
-        }
-
-        // Display recorded meals on Dashboard
-        function displayDashboardRecordedMeals() {
-            const container = document.getElementById('dashboardRecordedList');
-            const countElement = document.getElementById('dashboardRecordedCount');
-            
-            if (recordedMeals.length === 0) {
-                container.innerHTML = '<p style="text-align: center; color: #999; padding: 20px;">No meals recorded yet.</p>';
-                countElement.textContent = '0 meals';
-                return;
-            }
-
-            countElement.textContent = recordedMeals.length + ' meals';
-
-            // Sort by timestamp (newest first)
-            const sortedMeals = [...recordedMeals].sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
-
-            container.innerHTML = sortedMeals.map(meal => {
-                const timeAgo = getTimeAgo(new Date(meal.timestamp));
-                return `
-                    <div class="recorded-meal-card">
-                        <div class="recorded-meal-header">
-                            <span class="recorded-meal-title">${meal.foodItem}</span>
-                            <span class="recorded-meal-status status-${meal.status}">${meal.status}</span>
-                        </div>
-                        <div class="recorded-meal-details">
-                            <span>📦 ${meal.quantity}</span>
-                            <span>🏢 ${meal.organization}</span>
-                        </div>
-                        <div class="recorded-meal-meta">
-                            <span>⏰ ${timeAgo}</span>
-                        </div>
-                        <div class="recorded-meal-actions">
-                            <button class="edit-record-btn" onclick="editRecordedMeal(${meal.id})">Edit Status</button>
-                            <button class="delete-record-btn" onclick="deleteRecordedMeal(${meal.id})">Delete</button>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-        }
-
-        // Get time ago string
-        function getTimeAgo(date) {
-            const seconds = Math.floor((new Date() - date) / 1000);
-            
-            let interval = Math.floor(seconds / 31536000);
-            if (interval > 1) return interval + ' years ago';
-            
-            interval = Math.floor(seconds / 2592000);
-            if (interval > 1) return interval + ' months ago';
-            
-            interval = Math.floor(seconds / 86400);
-            if (interval > 1) return interval + ' days ago';
-            
-            interval = Math.floor(seconds / 3600);
-            if (interval > 1) return interval + ' hours ago';
-            
-            interval = Math.floor(seconds / 60);
-            if (interval > 1) return interval + ' minutes ago';
-            
-            return 'just now';
-        }
-
-        // Load dashboard meals
-        function loadDashboardMeals() {
-            const container = document.getElementById('availableMeals');
-            container.innerHTML = meals.map(meal => `
-                <div class="meal-card">
-                    <div class="meal-header">
-                        <span class="meal-title">${meal.title}</span>
-                        <span class="meal-badge badge-${meal.status}">${meal.status}</span>
-                    </div>
-                    <div class="meal-org">${meal.organization}</div>
-                    <div class="meal-details">
-                        <span>📦 ${meal.quantity}</span>
-                        <span>📍 ${meal.distance}</span>
-                    </div>
-                    <div class="meal-meta">
-                        <span>⏰ ${meal.time}</span>
-                    </div>
-                    <button class="claim-btn ${meal.status}" onclick="updateMealStatus(${meal.id})">
-                        ${meal.status === 'available' ? 'Claim This Meal' : 
-                          meal.status === 'claimed' ? 'Mark Picked Up' : 
-                          meal.status === 'picked' ? 'Complete' : 'Completed'}
-                    </button>
                 </div>
             `).join('');
         }
 
-        // Load organizations with images
+        // ========== ASSIGN FOOD TO NGO ==========
+        function assignToNGO(itemId) {
+            const item = foodItems.find(f => f.id === itemId);
+            if (item) {
+                alert(`✅ Food assigned to nearest NGO!\n\nItem: ${item.name}\nQuantity: ${item.quantity}\nFrom: ${item.restaurant}\n\nNGOs have been notified.`);
+                
+                // Add to voice recordings
+                const newRecording = {
+                    text: `${item.quantity} of ${item.name} assigned to NGO`,
+                    time: "just now"
+                };
+                voiceRecordings.unshift(newRecording);
+                localStorage.setItem('voiceRecordings', JSON.stringify(voiceRecordings));
+                displayVoiceRecordings();
+            }
+        }
+
+        // ========== DISPLAY VOICE RECORDINGS ==========
+        function displayVoiceRecordings() {
+            const container = document.getElementById('voiceRecordings');
+            if (!container) return;
+            
+            container.innerHTML = voiceRecordings.map(r => 
+                `<div class="recording-item"><span>🎤 ${r.text}</span> <span style="color: rgba(255,255,255,0.7);">${r.time}</span></div>`
+            ).join('');
+        }
+
+        // ========== LOAD ORGANIZATIONS with images ==========
         function loadOrganizations(filter) {
             const container = document.getElementById('organizationsGrid');
-            const filtered = filter === 'all' ? organizations : 
-                            organizations.filter(org => org.category.toLowerCase() === filter);
+            if (!container) return;
             
-            container.innerHTML = filtered.map(org => `
+            let filtered = organizations;
+            if (filter !== 'all') {
+                filtered = organizations.filter(o => o.category === filter);
+            }
+            
+            container.innerHTML = filtered.map(org => {
+                const count = org.children || org.people || org.families || 'N/A';
+                const unit = org.children ? 'children' : (org.families ? 'families' : 'people');
+                return `
                 <div class="org-card">
                     <div class="org-image" style="background-image: url('${org.image}')">
-                        <span class="org-badge">⭐ ${org.rating}</span>
+                        <span class="org-badge">${org.distance}</span>
                     </div>
                     <div class="org-info">
                         <div class="org-name">${org.name}</div>
-                        <div class="org-category">${org.category}</div>
-                        <div class="org-stats">
-                            <span>📍 ${org.distance}</span>
-                            <span>🍽️ ${org.meals} meals</span>
+                        <div class="org-type">${org.type}</div>
+                        <div style="margin: 10px 0; color: #666;">📍 ${org.address}</div>
+                        <div style="margin: 5px 0; color: #666;">📞 ${org.phone}</div>
+                        <div class="org-needs">
+                            <strong>Needs:</strong> ${org.needs}
+                            <div style="margin-top: 10px;"><strong>Serves:</strong> ${count} ${unit}</div>
                         </div>
-                        <div class="org-rating">⭐ ${org.rating} / 5.0</div>
-                        <div class="org-joined">Joined ${org.joined}</div>
+                        <button class="pickup-btn" onclick="arrangePickup('${org.name}')">Arrange Food Pickup</button>
                     </div>
                 </div>
-            `).join('');
+            `}).join('');
         }
 
-        // Load restaurants with images
-        function loadRestaurants(cuisine) {
+        // ========== ARRANGE PICKUP ==========
+        function arrangePickup(orgName) {
+            alert(`✅ Pickup arranged with ${orgName}!\n\nThey will collect the food within 1 hour.`);
+        }
+
+        // ========== LOAD RESTAURANTS with images ==========
+        function loadRestaurants() {
             const container = document.getElementById('restaurantsGrid');
-            const filtered = cuisine === 'all' ? 
-                organizations.filter(org => org.category === 'Restaurant') : 
-                organizations.filter(org => org.category === 'Restaurant' && org.cuisine?.toLowerCase() === cuisine);
+            if (!container) return;
             
-            container.innerHTML = filtered.map(restaurant => `
+            container.innerHTML = restaurants.map(r => `
                 <div class="restaurant-card">
-                    <div class="restaurant-image" style="background-image: url('${restaurant.image}')">
-                        <span class="restaurant-badge">⭐ ${restaurant.rating}</span>
-                    </div>
+                    <div class="restaurant-image" style="background-image: url('${r.image}')"></div>
                     <div class="restaurant-info">
-                        <div class="restaurant-name">${restaurant.name}</div>
-                        <div class="restaurant-cuisine">${restaurant.cuisine || 'Various'} Cuisine</div>
-                        <div class="restaurant-details">
-                            <span>📍 ${restaurant.distance}</span>
-                            <span>🍽️ ${restaurant.meals} meals</span>
+                        <div class="restaurant-name">${r.name}</div>
+                        <div class="restaurant-meta">
+                            <span>🍽️ ${r.cuisine}</span>
+                            <span>📍 ${r.distance}</span>
                         </div>
-                        <div class="menu-preview">
-                            <div class="menu-item">
-                                <span>Today's Special</span>
-                                <span>12 meals</span>
-                            </div>
-                            <div class="menu-item">
-                                <span>Available Now</span>
-                                <span>8 meals</span>
-                            </div>
-                        </div>
-                        <button class="view-menu-btn" onclick="alert('Viewing menu for ${restaurant.name}')">View Menu & Reserve</button>
+                        <div style="margin: 10px 0;">📞 ${r.phone}</div>
+                        <div style="margin: 10px 0; color: #667eea;">Today's Surplus: ${r.today}</div>
+                        <div style="margin: 10px 0; font-weight: bold;">${r.meals} meals available</div>
+                        <button class="pickup-btn" onclick="collectFood('${r.name}')">Collect Food for NGOs</button>
                     </div>
                 </div>
             `).join('');
         }
 
-        // Load bakeries with images
-        function loadBakeries() {
-            const container = document.getElementById('bakeriesGrid');
-            const bakeries = organizations.filter(org => org.category === 'Bakery');
-            
-            container.innerHTML = bakeries.map(bakery => `
-                <div class="org-card">
-                    <div class="org-image" style="background-image: url('${bakery.image}')">
-                        <span class="org-badge">⭐ ${bakery.rating}</span>
-                    </div>
-                    <div class="org-info">
-                        <div class="org-name">${bakery.name}</div>
-                        <div class="org-category">${bakery.category}</div>
-                        <div class="org-stats">
-                            <span>📍 ${bakery.distance}</span>
-                            <span>🍽️ ${bakery.meals} meals</span>
-                        </div>
-                        <div class="org-rating">⭐ ${bakery.rating} / 5.0</div>
-                        <div class="org-joined">Joined ${bakery.joined}</div>
-                        <button class="view-menu-btn" style="margin-top: 15px;" onclick="alert('Viewing ${bakery.name}')">View Bakery</button>
-                    </div>
-                </div>
-            `).join('');
+        // ========== COLLECT FOOD FROM RESTAURANT ==========
+        function collectFood(restName) {
+            alert(`✅ You're collecting food from ${restName}!\n\nNearest NGOs will be notified to pick up.`);
         }
 
-        // Load farms with images
-        function loadFarms() {
-            const container = document.getElementById('farmsGrid');
-            const farms = organizations.filter(org => org.category === 'Farm');
-            
-            container.innerHTML = farms.map(farm => `
-                <div class="org-card">
-                    <div class="org-image" style="background-image: url('${farm.image}')">
-                        <span class="org-badge">⭐ ${farm.rating}</span>
-                    </div>
-                    <div class="org-info">
-                        <div class="org-name">${farm.name}</div>
-                        <div class="org-category">${farm.category}</div>
-                        <div class="org-stats">
-                            <span>📍 ${farm.distance}</span>
-                            <span>🍽️ ${farm.meals} meals</span>
-                        </div>
-                        <div class="org-rating">⭐ ${farm.rating} / 5.0</div>
-                        <div class="org-joined">Joined ${farm.joined}</div>
-                        <button class="view-menu-btn" style="margin-top: 15px;" onclick="alert('Viewing ${farm.name}')">View Farm</button>
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        // Filter organizations
-        function filterOrganizations(category) {
-            document.querySelectorAll('#organizationsPage .filter-btn').forEach(btn => {
-                btn.classList.remove('active');
-            });
+        // ========== FILTER ORGANIZATIONS ==========
+        function filterOrgs(category) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
             event.target.classList.add('active');
             loadOrganizations(category);
         }
 
-        // Filter restaurants by cuisine
-        function filterRestaurants(cuisine) {
-            document.querySelectorAll('#restaurantsPage .filter-btn').forEach(btn => {
-                btn.classList.remove('active');
-            });
-            event.target.classList.add('active');
-            loadRestaurants(cuisine);
-        }
-
-        // Select food item
-        function selectFood(element, foodName) {
-            element.classList.toggle('selected');
-        }
-
-        // Record meal
-        function recordMeal(source) {
-            let foodItem, quantity, organization, status;
+        // ========== RECORD FOOD with image ==========
+        function recordFood() {
+            const name = document.getElementById('foodItem').value;
+            const quantity = document.getElementById('foodQuantity').value;
+            const restaurant = document.getElementById('foodRestaurant').value || 'Your Organization';
+            const orgType = document.getElementById('foodOrgType').value;
+            const description = document.getElementById('foodDescription').value;
             
-            if (source === 'home') {
-                foodItem = document.getElementById('homeFoodItem').value;
-                quantity = document.getElementById('homeQuantity').value;
-                organization = document.getElementById('homeOrganization').value;
-                status = document.getElementById('homeStatus').value;
-            } else {
-                foodItem = document.getElementById('dashboardFoodItem').value;
-                quantity = document.getElementById('dashboardQuantity').value;
-                organization = document.getElementById('dashboardOrganization').value;
-                status = document.getElementById('dashboardStatus').value;
-            }
-            
-            if (!foodItem || !quantity) {
-                alert('Please enter food item and quantity');
+            if (!name || !quantity) {
+                alert('Please enter food details');
                 return;
             }
 
-            const newMeal = {
+            // Get random image from foodImages array
+            const randomImage = foodImages[Math.floor(Math.random() * foodImages.length)];
+
+            const newFood = {
                 id: Date.now(),
-                foodItem: foodItem,
+                name: name,
                 quantity: quantity,
-                organization: organization,
-                status: status,
-                timestamp: new Date().toISOString(),
-                foods: []
+                restaurant: restaurant,
+                orgType: orgType,
+                description: description || 'Fresh food available for NGOs',
+                status: 'available',
+                timestamp: Date.now(),
+                image: randomImage
             };
 
-            recordedMeals.unshift(newMeal);
-            localStorage.setItem('recordedMeals', JSON.stringify(recordedMeals));
+            foodItems.unshift(newFood);
+            localStorage.setItem('foodItems', JSON.stringify(foodItems));
             
-            alert(`✅ Meal recorded: ${foodItem} (${quantity}) - Status: ${status}`);
+            alert('✅ Food listed for NGOs!');
+            document.getElementById('foodItem').value = '';
+            document.getElementById('foodQuantity').value = '';
+            document.getElementById('foodRestaurant').value = '';
+            document.getElementById('foodDescription').value = '';
+            displayFoodItems();
+        }
+
+        // ========== VOICE RECORDING ==========
+        function toggleRecording() {
+            const btn = document.getElementById('recordBtn');
+            const status = document.getElementById('recorderStatus');
             
-            // Clear inputs
-            if (source === 'home') {
-                document.getElementById('homeFoodItem').value = '';
-                document.getElementById('homeQuantity').value = '';
-                displayRecordedMeals();
+            if (!isRecording) {
+                btn.classList.add('recording');
+                btn.innerHTML = '⏹️ Stop Recording';
+                status.textContent = 'Recording... Speak now';
+                isRecording = true;
+                
+                setTimeout(() => {
+                    if (isRecording) stopRecording();
+                }, 4000);
             } else {
-                document.getElementById('dashboardFoodItem').value = '';
-                document.getElementById('dashboardQuantity').value = '';
-                displayDashboardRecordedMeals();
+                stopRecording();
             }
         }
 
-        // Delete recorded meal
-        function deleteRecordedMeal(id) {
-            if (confirm('Are you sure you want to delete this recorded meal?')) {
-                recordedMeals = recordedMeals.filter(meal => meal.id !== id);
-                localStorage.setItem('recordedMeals', JSON.stringify(recordedMeals));
-                displayRecordedMeals();
-                displayDashboardRecordedMeals();
+        function stopRecording() {
+            const btn = document.getElementById('recordBtn');
+            const status = document.getElementById('recorderStatus');
+            
+            btn.classList.remove('recording');
+            btn.innerHTML = '🎤 Start Recording';
+            status.textContent = 'Recording saved!';
+            isRecording = false;
+            
+            const foods = ["rice and curry", "fresh vegetables", "bread loaves", "cooked dal", "vegetable biryani", "fruit baskets"];
+            const randomFood = foods[Math.floor(Math.random() * foods.length)];
+            const quantities = ["25 plates", "15 kg", "40 pieces", "30 servings", "20 portions"];
+            const randomQty = quantities[Math.floor(Math.random() * quantities.length)];
+            
+            const newRecording = {
+                text: `${randomQty} of ${randomFood} available`,
+                time: "just now"
+            };
+            
+            voiceRecordings.unshift(newRecording);
+            localStorage.setItem('voiceRecordings', JSON.stringify(voiceRecordings));
+            displayVoiceRecordings();
+            
+            // Auto-fill the form
+            document.getElementById('foodItem').value = randomFood;
+            document.getElementById('foodQuantity').value = randomQty;
+        }
+
+        // ========== BUZZER ==========
+        function soundBuzzer() {
+            alert('🔔 EMERGENCY BUZZER ACTIVATED!\n\nAll NGOs in your area have been alerted about available food.\n\nThey will respond shortly.');
+            
+            const newRecording = {
+                text: "🔔 Emergency buzzer sounded - food available urgently",
+                time: "just now"
+            };
+            voiceRecordings.unshift(newRecording);
+            localStorage.setItem('voiceRecordings', JSON.stringify(voiceRecordings));
+            displayVoiceRecordings();
+        }
+
+        // ========== MAP ==========
+        function initMap() {
+            const mapElement = document.getElementById('homepage-map');
+            if (mapElement && !map) {
+                map = L.map('homepage-map').setView([40.7128, -74.0060], 12);
+                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                    attribution: '© OpenStreetMap'
+                }).addTo(map);
+                
+                // Add markers for NGOs
+                organizations.forEach((org, i) => {
+                    const lat = 40.7128 + (i * 0.01);
+                    const lng = -74.0060 + (i * 0.01);
+                    L.marker([lat, lng]).addTo(map)
+                        .bindPopup(`
+                            <b>${org.name}</b><br>
+                            ${org.type}<br>
+                            Needs: ${org.needs}<br>
+                            <button onclick="arrangePickup('${org.name}')" style="padding:5px; background:#667eea; color:white; border:none; border-radius:5px; margin-top:5px; cursor:pointer;">Arrange Pickup</button>
+                        `);
+                });
+
+                // Add markers for restaurants
+                restaurants.forEach((r, i) => {
+                    const lat = 40.7138 + (i * 0.01);
+                    const lng = -74.0070 + (i * 0.01);
+                    L.marker([lat, lng]).addTo(map)
+                        .bindPopup(`
+                            <b>${r.name}</b><br>
+                            ${r.cuisine}<br>
+                            ${r.meals} meals available<br>
+                            <button onclick="collectFood('${r.name}')" style="padding:5px; background:#667eea; color:white; border:none; border-radius:5px; margin-top:5px; cursor:pointer;">Collect Food</button>
+                        `);
+                });
             }
         }
 
-        // Edit recorded meal
-        function editRecordedMeal(id) {
-            const meal = recordedMeals.find(m => m.id === id);
-            if (meal) {
-                const newStatus = prompt('Update status (available, claimed, picked):', meal.status);
-                if (newStatus && ['available', 'claimed', 'picked'].includes(newStatus)) {
-                    meal.status = newStatus;
-                    localStorage.setItem('recordedMeals', JSON.stringify(recordedMeals));
-                    displayRecordedMeals();
-                    displayDashboardRecordedMeals();
-                    alert('✅ Meal updated successfully!');
+        // ========== UPDATE PROFILE DISPLAY ==========
+        function updateProfileDisplay() {
+            document.getElementById('headerName').textContent = userProfile.name;
+            document.getElementById('headerAvatar').textContent = userProfile.avatar;
+            document.getElementById('profileAvatar').textContent = userProfile.avatar;
+            document.getElementById('profileName').textContent = userProfile.name;
+            
+            // Update profile form fields
+            document.getElementById('profileOrgName').value = userProfile.name;
+            document.getElementById('profileEmail').value = userProfile.email;
+            document.getElementById('profilePhone').value = userProfile.phone;
+            document.getElementById('profileAddress').value = userProfile.address;
+            document.getElementById('profileType').value = userProfile.type;
+            document.getElementById('profileBio').value = userProfile.bio;
+            document.getElementById('profileWebsite').value = userProfile.website;
+        }
+
+        // ========== SAVE PROFILE ==========
+        function saveProfile() {
+            userProfile = {
+                name: document.getElementById('profileOrgName').value,
+                email: document.getElementById('profileEmail').value,
+                phone: document.getElementById('profilePhone').value,
+                address: document.getElementById('profileAddress').value,
+                type: document.getElementById('profileType').value,
+                bio: document.getElementById('profileBio').value,
+                website: document.getElementById('profileWebsite').value,
+                avatar: userProfile.avatar
+            };
+            
+            // Update avatar initials
+            const nameParts = userProfile.name.split(' ');
+            userProfile.avatar = nameParts.map(n => n[0]).join('').substring(0, 2).toUpperCase();
+            
+            localStorage.setItem('userProfile', JSON.stringify(userProfile));
+            updateProfileDisplay();
+            
+            alert('✅ Profile updated successfully!');
+        }
+
+        // ========== SAVE SETTINGS ==========
+        function saveSettings() {
+            localStorage.setItem('userSettings', JSON.stringify(userSettings));
+            alert('✅ Settings saved successfully!');
+        }
+
+        // ========== TOGGLE SETTING ==========
+        function toggleSetting(element) {
+            element.classList.toggle('active');
+        }
+
+        // ========== CHANGE PASSWORD ==========
+        function changePassword() {
+            const newPassword = prompt("Enter new password:");
+            if (newPassword) {
+                alert('✅ Password changed successfully!');
+            }
+        }
+
+        // ========== DELETE ACCOUNT ==========
+        function deleteAccount() {
+            if (confirm('⚠️ Are you absolutely sure? This will permanently delete your account and all data.')) {
+                if (confirm('This action cannot be undone. Type "DELETE" to confirm.')) {
+                    alert('Account deleted. Redirecting to login...');
+                    signOut();
+                    localStorage.clear();
                 }
             }
         }
 
-        // Update meal status
-        function updateMealStatus(mealId) {
-            const meal = meals.find(m => m.id === mealId);
-            if (meal) {
-                if (meal.status === 'available') {
-                    meal.status = 'claimed';
-                    alert('✅ Meal claimed successfully!');
-                } else if (meal.status === 'claimed') {
-                    meal.status = 'picked';
-                    alert('✅ Meal marked as picked up!');
-                } else if (meal.status === 'picked') {
-                    meal.status = 'completed';
-                    alert('✅ Meal completed!');
-                }
-                loadDashboardMeals();
+        // ========== PAGE NAVIGATION ==========
+        function showPage(page) {
+            document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            
+            event.target.classList.add('active');
+            document.getElementById(page + 'Page').classList.add('active');
+            
+            if (page === 'organizations') loadOrganizations('all');
+            if (page === 'restaurants') loadRestaurants();
+            if (page === 'home') {
+                displayFoodItems();
+                displayVoiceRecordings();
             }
+            if (page === 'profile') updateProfileDisplay();
+            
+            document.getElementById('userDropdown').classList.remove('show');
         }
 
-        // Load all content
-        function loadContent() {
-            loadOrganizations('all');
-            loadRestaurants('all');
-            loadBakeries();
-            loadFarms();
-            loadDashboardMeals();
+        // ========== USER DROPDOWN ==========
+        function toggleDropdown() {
+            document.getElementById('userDropdown').classList.toggle('show');
+        }
+
+        function viewProfile() {
+            document.getElementById('userDropdown').classList.remove('show');
+            showPage('profile');
+        }
+
+        function viewAccount() {
+            document.getElementById('userDropdown').classList.remove('show');
+            showPage('account');
+        }
+
+        function viewHelp() {
+            alert('Help Center\n\nFor assistance, please contact support@foodrescue.com\nor call 1-800-555-0123');
+        }
+
+        function signOut() {
+            document.getElementById('appContainer').classList.remove('active');
+            document.getElementById('loginPage').style.display = 'flex';
+        }
+
+        // Close dropdown when clicking outside
+        window.onclick = function(e) {
+            if (!e.target.matches('.user-profile') && !e.target.matches('.user-avatar') && !e.target.matches('.user-name')) {
+                const dropdown = document.getElementById('userDropdown');
+                if (dropdown) dropdown.classList.remove('show');
+            }
         }
     </script>
 </body>
